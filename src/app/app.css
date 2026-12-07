@@ -3,10 +3,10 @@
   min-height: 100dvh;
 }
 
-.topo {
-  padding: var(--espaco-4);
-  background: var(--cor-primaria);
-  color: var(--cor-sobre-primaria);
+.app-header {
+  padding: var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 h1 {
@@ -14,15 +14,15 @@ h1 {
   font-size: 1.125rem;
 }
 
-.aviso-prototipo {
-  margin: var(--espaco-1) 0 0;
+.prototype-notice {
+  margin: var(--space-1) 0 0;
   font-size: 0.8125rem;
   opacity: 0.9;
 }
 
-.conteudo {
+.app-content {
   width: 100%;
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--espaco-4);
+  padding: var(--space-4);
 }

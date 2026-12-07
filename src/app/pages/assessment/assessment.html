@@ -1,0 +1,30 @@
+<section class="card" aria-labelledby="section-title">
+  <div class="progress">
+    <p class="progress-text">
+      Seção {{ state.currentStep() + 1 }} de {{ state.sections.length }}
+    </p>
+    <progress
+      [value]="state.currentStep() + 1"
+      [max]="state.sections.length"
+      aria-label="Progresso do formulário"
+    ></progress>
+  </div>
+
+  <h2 id="section-title">{{ state.currentSection().title }}</h2>
+
+  <p class="step-notice">Os campos desta seção ainda serão implementados.</p>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="button button-secondary"
+      (click)="state.previous()"
+      [disabled]="state.isFirst()"
+    >
+      Voltar
+    </button>
+    <button type="button" class="button" (click)="goNext()">
+      {{ state.isLast() ? 'Revisar respostas' : 'Próxima' }}
+    </button>
+  </div>
+</section>

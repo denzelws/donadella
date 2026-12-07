@@ -12,26 +12,26 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('exibe o título e o aviso de dados fictícios', async () => {
+  it('renders the title and the fictitious-data notice', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('Anamnese capilar');
-    expect(el.textContent).toContain('use apenas dados fictícios');
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('h1')?.textContent).toContain('Anamnese capilar');
+    expect(element.textContent).toContain('use apenas dados fictícios');
   });
 });
 
-describe('Rotas', () => {
+describe('Routes', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
-  it('redireciona a raiz para /anamnese', async () => {
+  it('redirects the root to /anamnese', async () => {
     const harness = await RouterTestingHarness.create('/');
     expect(harness.routeNativeElement?.textContent).toContain('Seção 1 de 6');
   });
 
-  it('redireciona rotas desconhecidas para /anamnese', async () => {
+  it('redirects unknown routes to /anamnese', async () => {
     const harness = await RouterTestingHarness.create('/rota-inexistente');
     expect(harness.routeNativeElement?.textContent).toContain('Seção 1 de 6');
   });
@@ -39,13 +39,13 @@ describe('Rotas', () => {
   it.each([
     ['/revisao', 'Revisão das respostas'],
     ['/conclusao', 'Conclusão'],
-  ])('renderiza %s', async (url, texto) => {
+  ])('renders %s', async (url, text) => {
     const harness = await RouterTestingHarness.create(url);
-    expect(harness.routeNativeElement?.textContent).toContain(texto);
+    expect(harness.routeNativeElement?.textContent).toContain(text);
   });
 
   it.each(['/anamnese', '/revisao', '/conclusao'])(
-    'não exibe decisão ou sugestão sobre teste de mechas em %s',
+    'shows no automated decision about strand tests on %s',
     async (url) => {
       const harness = await RouterTestingHarness.create(url);
       expect(harness.routeNativeElement?.textContent?.toLowerCase()).not.toContain('teste');

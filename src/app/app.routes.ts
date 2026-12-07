@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
-import { AnamnesePage } from './paginas/anamnese/anamnese';
-import { ConclusaoPage } from './paginas/conclusao/conclusao';
-import { RevisaoPage } from './paginas/revisao/revisao';
+import { AssessmentPage } from './pages/assessment/assessment';
+import { CompletionPage } from './pages/completion/completion';
+import { ReviewPage } from './pages/review/review';
 
+/** Paths stay in pt-BR as part of the frozen architecture (docs/02, docs/03). */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'anamnese' },
-  { path: 'anamnese', component: AnamnesePage, title: 'Anamnese capilar' },
-  { path: 'revisao', component: RevisaoPage, title: 'Revisão | Anamnese capilar' },
-  { path: 'conclusao', component: ConclusaoPage, title: 'Conclusão | Anamnese capilar' },
+  { path: 'anamnese', component: AssessmentPage, title: 'Anamnese capilar' },
+  { path: 'revisao', component: ReviewPage, title: 'Revisão | Anamnese capilar' },
+  { path: 'conclusao', component: CompletionPage, title: 'Conclusão | Anamnese capilar' },
   { path: '**', redirectTo: 'anamnese' },
 ];
