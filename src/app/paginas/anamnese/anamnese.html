@@ -1,0 +1,30 @@
+<section class="cartao" aria-labelledby="titulo-secao">
+  <div class="progresso">
+    <p class="progresso-texto">
+      Seção {{ estado.indiceAtual() + 1 }} de {{ estado.secoes.length }}
+    </p>
+    <progress
+      [value]="estado.indiceAtual() + 1"
+      [max]="estado.secoes.length"
+      aria-label="Progresso do formulário"
+    ></progress>
+  </div>
+
+  <h2 id="titulo-secao">{{ estado.secaoAtual().titulo }}</h2>
+
+  <p class="aviso-etapa">Os campos desta seção ainda serão implementados.</p>
+
+  <div class="acoes">
+    <button
+      type="button"
+      class="botao botao-secundario"
+      (click)="estado.voltar()"
+      [disabled]="estado.ehPrimeira()"
+    >
+      Voltar
+    </button>
+    <button type="button" class="botao" (click)="proxima()">
+      {{ estado.ehUltima() ? 'Revisar respostas' : 'Próxima' }}
+    </button>
+  </div>
+</section>

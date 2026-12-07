@@ -1,0 +1,12 @@
+---
+description: Harness do prototipo - escopo, autonomia e validacao
+alwaysApply: true
+---
+
+# Harness Protótipo
+
+- Fonte: docs/01-08 + HARNESS.md congelados.
+- Só protótipo. Não implementar MVP (login, painel, token, banco, fotos, teste).
+- P0-P8, uma etapa por vez, com aprovação humana entre etapas.
+- Só dados fictícios. Sem automação sobre teste de mechas.
+- Silêncio não é aprovação. Fora do escopo = proposta, sem auto-implementar.
