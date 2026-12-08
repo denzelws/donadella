@@ -1,0 +1,44 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Problemas capilares e procedimento desejado</h2>
+  <p class="type-body step-notice">Marque o que você percebe e o que gostaria de fazer.</p>
+
+  <form [formGroup]="form" novalidate class="p5-form">
+    <div class="field">
+      <span class="type-label-lg" id="concerns-label">
+        O que você percebe no seu cabelo? <span class="optional">(opcional)</span>
+      </span>
+      <div class="options" role="group" aria-labelledby="concerns-label">
+        @for (option of concernOptions; track option.value) {
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="hasConcern(option.value)"
+              (change)="toggleConcern(option.value)"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="type-label-lg">O que você gostaria de fazer?</legend>
+      <div class="options">
+        @for (option of procedureOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="desiredProcedure"
+              [value]="option.value"
+              [attr.aria-invalid]="showProcedureError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showProcedureError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+  </form>
+</section>
