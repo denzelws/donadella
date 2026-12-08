@@ -343,4 +343,35 @@ describe('AssessmentPage', () => {
     expect((radios[2] as HTMLInputElement).checked).toBe(true);
     expect((radios[5] as HTMLInputElement).checked).toBe(true);
   });
+
+  it('links every question group to its error message', async () => {
+    const assertGroupsDescribed = () => {
+      const groups = element().querySelectorAll('fieldset, [role="group"]');
+      expect(groups.length).toBeGreaterThan(0);
+      groups.forEach((group) => {
+        if (group.getAttribute('aria-labelledby') === 'concerns-label') return;
+        expect(group.getAttribute('aria-describedby')).toBeTruthy();
+      });
+    };
+    element()
+      .querySelectorAll('input')
+      .forEach((input) => {
+        expect(input.getAttribute('aria-describedby')).toBeTruthy();
+      });
+    await fillIdentification();
+    await clickButton('Próxima');
+    assertGroupsDescribed();
+    await fillHistory();
+    await clickButton('Próxima');
+    assertGroupsDescribed();
+    await fillHealth();
+    await clickButton('Próxima');
+    assertGroupsDescribed();
+    await fillCareHabits();
+    await clickButton('Próxima');
+    assertGroupsDescribed();
+    await fillHairConcerns();
+    await clickButton('Próxima');
+    assertGroupsDescribed();
+  });
 });
