@@ -3,23 +3,6 @@
   min-height: 100dvh;
 }
 
-.app-header {
-  padding: var(--space-4);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-.prototype-notice {
-  margin: var(--space-1) 0 0;
-  font-size: 0.8125rem;
-  opacity: 0.9;
-}
-
 .app-content {
   width: 100%;
   max-width: 40rem;
