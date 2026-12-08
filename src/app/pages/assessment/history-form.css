@@ -1,0 +1,101 @@
+.step-notice {
+  color: var(--on-surface-variant);
+}
+
+.p2-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.field .optional {
+  font-weight: 400;
+  color: var(--on-surface-variant);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--primary);
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--on-surface);
+  outline-offset: 2px;
+}
+
+.option:has(input:checked) {
+  border-color: var(--primary);
+}
+
+.field textarea {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--on-surface);
+  background: var(--surface-low);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+
+.field textarea::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+.field textarea:focus-visible {
+  outline: 3px solid var(--on-surface);
+  outline-offset: 2px;
+  border-color: var(--on-surface);
+}
+
+.field textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--error);
+}

@@ -1,0 +1,67 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Histórico capilar e químicas</h2>
+  <p class="type-body step-notice">O que o seu cabelo já passou ajuda na avaliação.</p>
+
+  <form [formGroup]="form" novalidate class="p2-form">
+    <fieldset class="field">
+      <legend class="type-label-lg">Quando foi a última química?</legend>
+      <div class="options">
+        @for (option of lastChemicalOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="lastChemical"
+              [value]="option.value"
+              [attr.aria-invalid]="showLastChemicalError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showLastChemicalError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    @if (showProcedures()) {
+      <div class="field">
+        <span class="type-label-lg" id="procedures-label">Quais procedimentos?</span>
+        <div class="options" role="group" aria-labelledby="procedures-label">
+          @for (option of procedureOptions; track option.value) {
+            <label class="option">
+              <input
+                type="checkbox"
+                [checked]="hasProcedure(option.value)"
+                (change)="toggleProcedure(option.value)"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </div>
+        @if (showProceduresError()) {
+          <p class="field-error" role="alert">Marque ao menos um procedimento.</p>
+        }
+      </div>
+    }
+
+    <div class="field">
+      <label class="type-label-lg" for="details">
+        Quer contar mais? <span class="optional">(opcional)</span>
+      </label>
+      <textarea
+        id="details"
+        formControlName="details"
+        rows="3"
+        maxlength="500"
+        placeholder="Ex.: fiz luzes em janeiro e o cabelo ressecou nas pontas"
+        [attr.aria-invalid]="showDetailsError()"
+        aria-describedby="details-error"
+      ></textarea>
+      @if (showDetailsError()) {
+        <p id="details-error" class="field-error" role="alert">
+          Resuma em até 500 caracteres.
+        </p>
+      }
+    </div>
+  </form>
+</section>
