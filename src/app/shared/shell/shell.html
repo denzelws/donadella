@@ -1,0 +1,40 @@
+<div class="shell">
+  <header class="shell-header">
+    <div class="shell-brand-row">
+      <div class="shell-brand">
+        <img
+          src="brand/dona-della-horizontal-small-bordo.svg"
+          alt="Dona Della"
+          class="shell-logo"
+        />
+        <span class="shell-divider" aria-hidden="true">·</span>
+        <span class="shell-app-name">Anamnese Capilar</span>
+      </div>
+      <span class="shell-status">{{ statusText() }}</span>
+    </div>
+    @if (progress() !== null) {
+      <div
+        class="shell-progress"
+        role="progressbar"
+        [attr.aria-valuenow]="progress()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-label]="progressLabel()"
+      >
+        <div class="shell-progress-fill" [style.width.%]="progress()"></div>
+      </div>
+    }
+  </header>
+
+  <main class="shell-main">
+    <ng-content />
+  </main>
+
+  @if (showFooter()) {
+    <footer class="shell-footer">
+      <div class="shell-footer-inner">
+        <ng-content select="[slot=footer]" />
+      </div>
+    </footer>
+  }
+</div>
