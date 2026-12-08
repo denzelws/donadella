@@ -8,11 +8,9 @@ export type SectionId =
 
 export interface AssessmentSection {
   id: SectionId;
-  /** Display title in pt-BR (docs/03-fluxo-e-secoes.md). */
   title: string;
 }
 
-/** Order defined in docs/03-fluxo-e-secoes.md. */
 export const SECTIONS: readonly AssessmentSection[] = [
   { id: 'identification', title: 'Identificação e contato' },
   { id: 'history', title: 'Histórico capilar e químicas' },
@@ -22,7 +20,6 @@ export const SECTIONS: readonly AssessmentSection[] = [
   { id: 'hairCharacteristics', title: 'Tipo e características do cabelo' },
 ];
 
-/** Answers of one section; fields are typed by the step implementing it (P1–P6). */
 export type SectionAnswers = Record<string, unknown>;
 
 export type AssessmentDraft = Record<SectionId, SectionAnswers>;
