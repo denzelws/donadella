@@ -3,7 +3,7 @@
   <p class="type-body step-notice">O que o seu cabelo já passou ajuda na avaliação.</p>
 
   <form [formGroup]="form" novalidate class="p2-form">
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="lastChemical-error">
       <legend class="type-label-lg">Quando foi a última química?</legend>
       <div class="options">
         @for (option of lastChemicalOptions; track option.value) {
@@ -19,14 +19,14 @@
         }
       </div>
       @if (showLastChemicalError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="lastChemical-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
     @if (showProcedures()) {
       <div class="field">
         <span class="type-label-lg" id="procedures-label">Quais procedimentos?</span>
-        <div class="options" role="group" aria-labelledby="procedures-label">
+        <div class="options" role="group" aria-labelledby="procedures-label" aria-describedby="procedures-error">
           @for (option of procedureOptions; track option.value) {
             <label class="option">
               <input
@@ -39,7 +39,7 @@
           }
         </div>
         @if (showProceduresError()) {
-          <p class="field-error" role="alert">Marque ao menos um procedimento.</p>
+          <p id="procedures-error" class="field-error" role="alert">Marque ao menos um procedimento.</p>
         }
       </div>
     }

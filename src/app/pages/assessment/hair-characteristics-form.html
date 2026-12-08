@@ -3,7 +3,7 @@
   <p class="type-body step-notice">Como o seu cabelo é naturalmente.</p>
 
   <form [formGroup]="form" novalidate class="p6-form">
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="hairType-error">
       <legend class="type-label-lg">Qual o tipo do seu cabelo?</legend>
       <div class="options visual">
         @for (option of hairTypeOptions; track option.value) {
@@ -22,11 +22,11 @@
         }
       </div>
       @if (showError('hairType')) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="hairType-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="naturalColor-error">
       <legend class="type-label-lg">Qual a cor natural?</legend>
       <div class="options">
         @for (option of naturalColorOptions; track option.value) {
@@ -42,11 +42,11 @@
         }
       </div>
       @if (showError('naturalColor')) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="naturalColor-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="density-error">
       <legend class="type-label-lg">Quanto volume ele tem?</legend>
       <div class="options">
         @for (option of densityOptions; track option.value) {
@@ -62,11 +62,11 @@
         }
       </div>
       @if (showError('density')) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="density-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="texture-error">
       <legend class="type-label-lg">Como são os fios?</legend>
       <div class="options">
         @for (option of textureOptions; track option.value) {
@@ -82,7 +82,7 @@
         }
       </div>
       @if (showError('texture')) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="texture-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
   </form>

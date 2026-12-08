@@ -3,7 +3,7 @@
   <p class="type-body step-notice">Como é a sua rotina com o cabelo no dia a dia.</p>
 
   <form [formGroup]="form" novalidate class="p4-form">
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="heatFrequency-error">
       <legend class="type-label-lg">Com que frequência usa calor (prancha, secador)?</legend>
       <div class="options">
         @for (option of heatFrequencyOptions; track option.value) {
@@ -19,14 +19,14 @@
         }
       </div>
       @if (showHeatFrequencyError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="heatFrequency-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
     @if (showHeatTools()) {
       <div class="field">
         <span class="type-label-lg" id="heat-tools-label">Quais ferramentas?</span>
-        <div class="options" role="group" aria-labelledby="heat-tools-label">
+        <div class="options" role="group" aria-labelledby="heat-tools-label" aria-describedby="heat-tools-error">
           @for (option of heatToolOptions; track option.value) {
             <label class="option">
               <input
@@ -39,12 +39,12 @@
           }
         </div>
         @if (showHeatToolsError()) {
-          <p class="field-error" role="alert">Marque ao menos uma ferramenta.</p>
+          <p id="heat-tools-error" class="field-error" role="alert">Marque ao menos uma ferramenta.</p>
         }
       </div>
     }
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="hydration-error">
       <legend class="type-label-lg">Com que frequência hidrata o cabelo?</legend>
       <div class="options">
         @for (option of hydrationOptions; track option.value) {
@@ -60,11 +60,11 @@
         }
       </div>
       @if (showHydrationError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="hydration-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="reconstruction-error">
       <legend class="type-label-lg">E reconstrução, com que frequência?</legend>
       <div class="options">
         @for (option of reconstructionOptions; track option.value) {
@@ -80,7 +80,7 @@
         }
       </div>
       @if (showReconstructionError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="reconstruction-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
   </form>

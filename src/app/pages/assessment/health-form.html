@@ -3,7 +3,7 @@
   <p class="type-body step-notice">Essas informações ajudam a cuidar bem de você.</p>
 
   <form [formGroup]="form" novalidate class="p3-form">
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="hasAllergies-error">
       <legend class="type-label-lg">Você tem alergia a algum produto de cabelo?</legend>
       <div class="options">
         @for (option of allergyOptions; track option.value) {
@@ -19,14 +19,14 @@
         }
       </div>
       @if (showHasAllergiesError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="hasAllergies-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 
     @if (showAllergyTypes()) {
       <div class="field">
         <span class="type-label-lg" id="allergy-types-label">A quais produtos?</span>
-        <div class="options" role="group" aria-labelledby="allergy-types-label">
+        <div class="options" role="group" aria-labelledby="allergy-types-label" aria-describedby="allergy-types-error">
           @for (option of allergyTypes; track option.value) {
             <label class="option">
               <input
@@ -39,12 +39,12 @@
           }
         </div>
         @if (showAllergyTypesError()) {
-          <p class="field-error" role="alert">Marque ao menos um produto.</p>
+          <p id="allergy-types-error" class="field-error" role="alert">Marque ao menos um produto.</p>
         }
       </div>
     }
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="scalpSensitivity-error">
       <legend class="type-label-lg">Seu couro cabeludo costuma sensibilizar?</legend>
       <div class="options">
         @for (option of scalpOptions; track option.value) {
@@ -60,7 +60,7 @@
         }
       </div>
       @if (showScalpError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="scalpSensitivity-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
 

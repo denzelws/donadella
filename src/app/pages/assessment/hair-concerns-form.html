@@ -21,7 +21,7 @@
       </div>
     </div>
 
-    <fieldset class="field">
+    <fieldset class="field" aria-describedby="desiredProcedure-error">
       <legend class="type-label-lg">O que você gostaria de fazer?</legend>
       <div class="options">
         @for (option of procedureOptions; track option.value) {
@@ -37,7 +37,7 @@
         }
       </div>
       @if (showProcedureError()) {
-        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+        <p id="desiredProcedure-error" class="field-error" role="alert">Escolha uma opção para continuar.</p>
       }
     </fieldset>
   </form>
