@@ -125,6 +125,114 @@ describe('AssessmentPage', () => {
     await harness.fixture.whenStable();
   };
 
+  const fillCareHabits = async () => {
+    await clickRadio(2);
+    const checkbox = element().querySelector(
+      'input[type="checkbox"]',
+    ) as HTMLInputElement;
+    checkbox.click();
+    await harness.fixture.whenStable();
+    await clickRadio(5);
+    await clickRadio(9);
+  };
+
+  const fillHairConcerns = async () => {
+    const checkbox = element().querySelector(
+      'input[type="checkbox"]',
+    ) as HTMLInputElement;
+    checkbox.click();
+    await harness.fixture.whenStable();
+    await clickRadio(0);
+  };
+
+  const fillHairCharacteristics = async () => {
+    await clickRadio(2);
+    await clickRadio(5);
+    await clickRadio(11);
+    await clickRadio(13);
+  };
+
+  it('blocks next on care habits without any selection', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 4 de 6');
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 4 de 6');
+    expect(element().textContent).toContain('Escolha uma opção para continuar.');
+  });
+
+  it('requires heat tools when heat is used', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await clickRadio(3);
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 4 de 6');
+    expect(element().textContent).toContain('Marque ao menos uma ferramenta.');
+  });
+
+  it('advances without heat and keeps care habits answers when going back', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await clickRadio(0);
+    await clickRadio(7);
+    await clickRadio(8);
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 5 de 6');
+    await clickButton('Voltar');
+    const radios = element().querySelectorAll('input[type="radio"]');
+    expect((radios[0] as HTMLInputElement).checked).toBe(true);
+    expect((radios[7] as HTMLInputElement).checked).toBe(true);
+    expect((radios[8] as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('blocks next on hair concerns without a desired procedure', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await fillCareHabits();
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 5 de 6');
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 5 de 6');
+    expect(element().textContent).toContain('Escolha uma opção para continuar.');
+  });
+
+  it('advances with procedure only and keeps hair concerns answers when going back', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await fillCareHabits();
+    await clickButton('Próxima');
+    await fillHairConcerns();
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 6 de 6');
+    await clickButton('Voltar');
+    const checkbox = element().querySelector(
+      'input[type="checkbox"]',
+    ) as HTMLInputElement;
+    expect(checkbox.checked).toBe(true);
+    const radios = element().querySelectorAll('input[type="radio"]');
+    expect((radios[0] as HTMLInputElement).checked).toBe(true);
+  });
+
   it('blocks next on health without any selection', async () => {
     await fillIdentification();
     await clickButton('Próxima');
@@ -175,16 +283,64 @@ describe('AssessmentPage', () => {
     expect(element().textContent).toContain('501/500');
   });
 
+  it('blocks next on hair characteristics without any selection', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await fillCareHabits();
+    await clickButton('Próxima');
+    await fillHairConcerns();
+    await clickButton('Próxima');
+    expect(element().textContent).toContain('Etapa 6 de 6');
+    await clickButton('Revisar respostas');
+    expect(element().textContent).toContain('Etapa 6 de 6');
+    expect(element().textContent).toContain('Escolha uma opção para continuar.');
+  });
+
   it('goes to the review page from the last section', async () => {
     await fillIdentification();
     await clickButton('Próxima');
     await fillHistory();
     await clickButton('Próxima');
     await fillHealth();
-    for (let i = 0; i < SECTIONS.length - 3; i++) await clickButton('Próxima');
+    await clickButton('Próxima');
+    await fillCareHabits();
+    await clickButton('Próxima');
+    await fillHairConcerns();
+    await clickButton('Próxima');
+    await fillHairCharacteristics();
+    for (let i = 0; i < SECTIONS.length - 6; i++) await clickButton('Próxima');
     expect(element().textContent).toContain('Etapa 6 de 6');
 
     await clickButton('Revisar respostas');
     expect(TestBed.inject(Router).url).toBe('/revisao');
+  });
+
+  it('keeps hair characteristics answers when returning from review', async () => {
+    await fillIdentification();
+    await clickButton('Próxima');
+    await fillHistory();
+    await clickButton('Próxima');
+    await fillHealth();
+    await clickButton('Próxima');
+    await fillCareHabits();
+    await clickButton('Próxima');
+    await fillHairConcerns();
+    await clickButton('Próxima');
+    await fillHairCharacteristics();
+    await clickButton('Revisar respostas');
+    expect(TestBed.inject(Router).url).toBe('/revisao');
+    const back = Array.from(element().querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Voltar ao formulário'),
+    ) as HTMLAnchorElement;
+    back.click();
+    await harness.fixture.whenStable();
+    expect(element().textContent).toContain('Etapa 6 de 6');
+    const radios = element().querySelectorAll('input[type="radio"]');
+    expect((radios[2] as HTMLInputElement).checked).toBe(true);
+    expect((radios[5] as HTMLInputElement).checked).toBe(true);
   });
 });
