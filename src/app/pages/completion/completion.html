@@ -1,0 +1,19 @@
+<app-shell statusText="Concluído" [progress]="100" progressLabel="Ficha concluída">
+  <section class="card" aria-labelledby="completion-title">
+    <h2 id="completion-title" class="type-headline">Ficha recebida</h2>
+    <p class="type-body">
+      Obrigada por preencher. A profissional vai avaliar as suas respostas
+      antes do atendimento.
+    </p>
+    <p class="type-body-sm step-notice">
+      Demonstração: nada foi enviado nem guardado. Ao fechar a página,
+      as respostas somem.
+    </p>
+  </section>
+
+  <div slot="footer">
+    <button type="button" class="button" (click)="startOver()">
+      Preencher novamente
+    </button>
+  </div>
+</app-shell>

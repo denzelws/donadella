@@ -7,7 +7,6 @@ import {
   createEmptyDraft,
 } from './assessment.model';
 
-/** In-memory only state: reloading the page discards the draft. */
 @Injectable({ providedIn: 'root' })
 export class AssessmentState {
   readonly sections = SECTIONS;

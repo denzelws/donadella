@@ -1,12 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { AssessmentState } from '../../assessment-state';
+import { Shell } from '../../shared/shell/shell';
 
 @Component({
   selector: 'app-completion',
-  template: `
-    <section class="card" aria-labelledby="completion-title">
-      <h2 id="completion-title">Conclusão</h2>
-      <p>A tela de conclusão ainda será implementada.</p>
-    </section>
-  `,
+  imports: [Shell],
+  templateUrl: './completion.html',
+  styleUrl: './completion.css',
 })
-export class CompletionPage {}
+export class CompletionPage {
+  private readonly state = inject(AssessmentState);
+  private readonly router = inject(Router);
+
+  protected startOver(): void {
+    this.state.reset();
+    this.router.navigateByUrl('/anamnese');
+  }
+}

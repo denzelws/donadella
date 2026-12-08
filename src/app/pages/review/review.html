@@ -1,0 +1,58 @@
+<app-shell statusText="Revisão final" [progress]="100" progressLabel="Revisão das respostas">
+  @for (section of sections(); track section.id) {
+    <section class="card" [attr.aria-labelledby]="'review-' + section.id">
+      <div class="review-head">
+        <h2 [id]="'review-' + section.id" class="type-headline">{{ section.title }}</h2>
+        <button type="button" class="link-button" (click)="editSection(section.id)">
+          Editar
+        </button>
+      </div>
+      <dl class="review-lines">
+        @for (line of section.lines; track line.label) {
+          <div class="review-line">
+            <dt>{{ line.label }}</dt>
+            <dd>{{ line.value }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+
+  <section class="card" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class="type-headline">Ciência de privacidade</h2>
+    <p class="type-body step-notice">
+      Texto demonstrativo, sem valor jurídico. Nenhum dado é enviado ou guardado:
+      tudo fica só neste aparelho até você fechar a página.
+    </p>
+    <label class="option">
+      <input
+        type="checkbox"
+        [checked]="privacyAccepted()"
+        (change)="privacyAccepted.set(!privacyAccepted())"
+      />
+      <span>Li e entendi que isto é uma demonstração.</span>
+    </label>
+  </section>
+
+  <section class="card" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" class="type-headline">Confirmação</h2>
+    <p class="type-body step-notice">
+      Confira tudo acima. A conclusão só acontece com a sua confirmação.
+    </p>
+    <label class="option">
+      <input
+        type="checkbox"
+        [checked]="confirmationAccepted()"
+        (change)="confirmationAccepted.set(!confirmationAccepted())"
+      />
+      <span>Confirmo o envio das respostas para a profissional.</span>
+    </label>
+  </section>
+
+  <div slot="footer">
+    <a class="button button-secondary" routerLink="/anamnese">Voltar ao formulário</a>
+    <button type="button" class="button" [disabled]="!canConfirm()" (click)="confirm()">
+      Concluir
+    </button>
+  </div>
+</app-shell>
