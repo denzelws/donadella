@@ -1,0 +1,95 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Saúde, couro cabeludo e alergias</h2>
+  <p class="type-body step-notice">Essas informações ajudam a cuidar bem de você.</p>
+
+  <form [formGroup]="form" novalidate class="p3-form">
+    <fieldset class="field">
+      <legend class="type-label-lg">Você tem alergia a algum produto de cabelo?</legend>
+      <div class="options">
+        @for (option of allergyOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="hasAllergies"
+              [value]="option.value"
+              [attr.aria-invalid]="showHasAllergiesError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showHasAllergiesError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    @if (showAllergyTypes()) {
+      <div class="field">
+        <span class="type-label-lg" id="allergy-types-label">A quais produtos?</span>
+        <div class="options" role="group" aria-labelledby="allergy-types-label">
+          @for (option of allergyTypes; track option.value) {
+            <label class="option">
+              <input
+                type="checkbox"
+                [checked]="hasAllergyType(option.value)"
+                (change)="toggleAllergyType(option.value)"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </div>
+        @if (showAllergyTypesError()) {
+          <p class="field-error" role="alert">Marque ao menos um produto.</p>
+        }
+      </div>
+    }
+
+    <fieldset class="field">
+      <legend class="type-label-lg">Seu couro cabeludo costuma sensibilizar?</legend>
+      <div class="options">
+        @for (option of scalpOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="scalpSensitivity"
+              [value]="option.value"
+              [attr.aria-invalid]="showScalpError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showScalpError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    <div class="field">
+      <label class="type-label-lg" for="healthNote">
+        Alguma condição de saúde que a profissional deva saber?
+        <span class="optional">(opcional)</span>
+      </label>
+      <textarea
+        id="healthNote"
+        formControlName="healthNote"
+        rows="3"
+        placeholder="Ex.: gestante, tratamento para tireoide"
+        [attr.aria-invalid]="showHealthNoteError()"
+        aria-describedby="healthNote-error healthNote-counter"
+      ></textarea>
+      <p
+        id="healthNote-counter"
+        class="char-counter"
+        [class.over]="isHealthNoteOverLimit"
+        aria-live="polite"
+      >
+        {{ healthNoteLength }}/500
+      </p>
+      @if (showHealthNoteError()) {
+        <p id="healthNote-error" class="field-error" role="alert">
+          Resuma em até 500 caracteres.
+        </p>
+      }
+    </div>
+  </form>
+</section>

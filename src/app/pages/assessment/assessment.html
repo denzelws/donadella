@@ -1,20 +1,27 @@
-<section class="card" aria-labelledby="section-title">
-  <div class="progress">
-    <p class="progress-text">
-      Seção {{ state.currentStep() + 1 }} de {{ state.sections.length }}
-    </p>
-    <progress
-      [value]="state.currentStep() + 1"
-      [max]="state.sections.length"
-      aria-label="Progresso do formulário"
-    ></progress>
-  </div>
+<app-shell
+  [statusText]="'Etapa ' + (state.currentStep() + 1) + ' de ' + state.sections.length"
+  [progress]="((state.currentStep() + 1) / state.sections.length) * 100"
+  progressLabel="Progresso da ficha"
+>
+  @switch (currentSectionId()) {
+    @case ('identification') {
+      <app-identification-form />
+    }
+    @case ('history') {
+      <app-history-form />
+    }
+    @case ('health') {
+      <app-health-form />
+    }
+    @default {
+      <section class="card" aria-labelledby="section-title">
+        <h2 id="section-title" class="type-headline">{{ state.currentSection().title }}</h2>
+        <p class="type-body step-notice">Os campos desta seção ainda serão implementados.</p>
+      </section>
+    }
+  }
 
-  <h2 id="section-title">{{ state.currentSection().title }}</h2>
-
-  <p class="step-notice">Os campos desta seção ainda serão implementados.</p>
-
-  <div class="actions">
+  <div slot="footer">
     <button
       type="button"
       class="button button-secondary"
@@ -27,4 +34,4 @@
       {{ state.isLast() ? 'Revisar respostas' : 'Próxima' }}
     </button>
   </div>
-</section>
+</app-shell>
