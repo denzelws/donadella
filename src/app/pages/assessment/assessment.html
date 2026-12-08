@@ -13,6 +13,15 @@
     @case ('health') {
       <app-health-form />
     }
+    @case ('careHabits') {
+      <app-care-habits-form />
+    }
+    @case ('hairConcerns') {
+      <app-hair-concerns-form />
+    }
+    @case ('hairCharacteristics') {
+      <app-hair-characteristics-form />
+    }
     @default {
       <section class="card" aria-labelledby="section-title">
         <h2 id="section-title" class="type-headline">{{ state.currentSection().title }}</h2>
