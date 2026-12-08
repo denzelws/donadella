@@ -1,0 +1,66 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Identificação e contato</h2>
+  <p class="type-body step-notice">Para começar: como a profissional fala com você.</p>
+
+  <form [formGroup]="form" novalidate class="p1-form">
+    <div class="field">
+      <label class="type-label-lg" for="fullName">Nome completo</label>
+      <input
+        id="fullName"
+        type="text"
+        formControlName="fullName"
+        autocomplete="name"
+        placeholder="Ex.: Maria Silva"
+        [attr.aria-invalid]="showError('fullName')"
+        aria-describedby="fullName-error"
+      />
+      @if (showError('fullName')) {
+        <p id="fullName-error" class="field-error" role="alert">Conte pra gente o seu nome.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="type-label-lg" for="whatsapp">Celular / WhatsApp</label>
+      <input
+        id="whatsapp"
+        type="tel"
+        formControlName="whatsapp"
+        autocomplete="tel"
+        inputmode="tel"
+        placeholder="Ex.: (11) 98765-4321"
+        [attr.aria-invalid]="showError('whatsapp')"
+        aria-describedby="whatsapp-error"
+      />
+      @if (showError('whatsapp')) {
+        <p id="whatsapp-error" class="field-error" role="alert">
+          @if (whatsappEmpty()) {
+            Precisamos do seu WhatsApp para o atendimento.
+          } @else {
+            Confira o número com DDD — 10 ou 11 dígitos.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="type-label-lg" for="email">E-mail <span class="optional">(opcional)</span></label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        inputmode="email"
+        placeholder="Ex.: maria@email.com"
+        [attr.aria-invalid]="showError('email')"
+        aria-describedby="email-error"
+      />
+      @if (showError('email')) {
+        <p id="email-error" class="field-error" role="alert">
+          Esse e-mail parece incompleto. Confira o &#64; e o final.
+        </p>
+      }
+    </div>
+  </form>
+
+  <p class="type-body-sm demo-note">Demonstração — use dados fictícios.</p>
+</section>
