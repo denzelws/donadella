@@ -1,0 +1,87 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Hábitos: calor, hidratação e reconstrução</h2>
+  <p class="type-body step-notice">Como é a sua rotina com o cabelo no dia a dia.</p>
+
+  <form [formGroup]="form" novalidate class="p4-form">
+    <fieldset class="field">
+      <legend class="type-label-lg">Com que frequência usa calor (prancha, secador)?</legend>
+      <div class="options">
+        @for (option of heatFrequencyOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="heatFrequency"
+              [value]="option.value"
+              [attr.aria-invalid]="showHeatFrequencyError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showHeatFrequencyError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    @if (showHeatTools()) {
+      <div class="field">
+        <span class="type-label-lg" id="heat-tools-label">Quais ferramentas?</span>
+        <div class="options" role="group" aria-labelledby="heat-tools-label">
+          @for (option of heatToolOptions; track option.value) {
+            <label class="option">
+              <input
+                type="checkbox"
+                [checked]="hasHeatTool(option.value)"
+                (change)="toggleHeatTool(option.value)"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </div>
+        @if (showHeatToolsError()) {
+          <p class="field-error" role="alert">Marque ao menos uma ferramenta.</p>
+        }
+      </div>
+    }
+
+    <fieldset class="field">
+      <legend class="type-label-lg">Com que frequência hidrata o cabelo?</legend>
+      <div class="options">
+        @for (option of hydrationOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="hydration"
+              [value]="option.value"
+              [attr.aria-invalid]="showHydrationError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showHydrationError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="type-label-lg">E reconstrução, com que frequência?</legend>
+      <div class="options">
+        @for (option of reconstructionOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="reconstruction"
+              [value]="option.value"
+              [attr.aria-invalid]="showReconstructionError()"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showReconstructionError()) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+  </form>
+</section>
