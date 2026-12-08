@@ -1,0 +1,89 @@
+<section class="card" aria-labelledby="section-title">
+  <h2 id="section-title" class="type-headline">Tipo e características do cabelo</h2>
+  <p class="type-body step-notice">Como o seu cabelo é naturalmente.</p>
+
+  <form [formGroup]="form" novalidate class="p6-form">
+    <fieldset class="field">
+      <legend class="type-label-lg">Qual o tipo do seu cabelo?</legend>
+      <div class="options visual">
+        @for (option of hairTypeOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="hairType"
+              [value]="option.value"
+              [attr.aria-invalid]="showError('hairType')"
+            />
+            <svg viewBox="0 0 32 24" aria-hidden="true">
+              <path [attr.d]="option.swatch" fill="none" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showError('hairType')) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="type-label-lg">Qual a cor natural?</legend>
+      <div class="options">
+        @for (option of naturalColorOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="naturalColor"
+              [value]="option.value"
+              [attr.aria-invalid]="showError('naturalColor')"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showError('naturalColor')) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="type-label-lg">Quanto volume ele tem?</legend>
+      <div class="options">
+        @for (option of densityOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="density"
+              [value]="option.value"
+              [attr.aria-invalid]="showError('density')"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showError('density')) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="type-label-lg">Como são os fios?</legend>
+      <div class="options">
+        @for (option of textureOptions; track option.value) {
+          <label class="option">
+            <input
+              type="radio"
+              formControlName="texture"
+              [value]="option.value"
+              [attr.aria-invalid]="showError('texture')"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+      @if (showError('texture')) {
+        <p class="field-error" role="alert">Escolha uma opção para continuar.</p>
+      }
+    </fieldset>
+  </form>
+</section>
