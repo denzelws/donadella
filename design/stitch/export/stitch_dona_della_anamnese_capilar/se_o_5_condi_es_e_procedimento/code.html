@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seção 5: Condições e Procedimento — Dona Della</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory': '#F7F3EE',
+        'cream': '#FFFDF9',
+        'bordo': '#771C2C',
+        'bordo-soft': '#F7EAEC',
+        'cocoa': '#6B5148',
+        'espresso': '#302A27',
+        'taupe': '#8C827A',
+        'sand': '#E8E0D8',
+        'sage': '#788371',
+        'sage-soft': '#E9F4DF',
+        'primary': '#771C2C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7EAEC',
+        'on-primary-container': '#40000E',
+        'secondary': '#6B5148',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F0DFDA',
+        'on-secondary-container': '#2A1710',
+        'tertiary': '#788371',
+        'on-tertiary': '#12190E',
+        'tertiary-container': '#E9F4DF',
+        'on-tertiary-container': '#151E11',
+        'surface': '#F7F3EE',
+        'surface-container-low': '#FFFDF9',
+        'surface-container': '#F0EAE2',
+        'surface-container-high': '#E8E0D8',
+        'on-surface': '#302A27',
+        'on-surface-variant': '#665D55',
+        'outline': '#8C827A',
+        'outline-variant': '#E8E0D8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'success': '#3F4A3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E9F4DF',
+        'on-success-container': '#151E11',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[480px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Shell Header + Progress -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yNyAtMTc1IDk1OSAyMDQiPjx0aXRsZT5Eb25hIERlbGxhIOKAlCBob3Jpem9udGFsPC90aXRsZT48cGF0aCBmaWxsPSIjNzcxQzJDIiBkPSJNMCAtNjNMMjYgLTYzTDI2IC0xMThMNDAgLTExOEE0NiA0OCAwIDAgMSA4NS41MSAtNjNMMTExLjY0IC02M0E3MiA3MCAwIDAgMCA0MCAtMTQwTDAgLTE0MFpNMCAwTDQwIDBBNzIgNzAgMCAwIDAgMTEwLjkzIC01OEw4NC41NCAtNThBNDYgNDggMCAwIDEgNDAgLTIyTDI2IC0yMkwyNiAtNThMMCAtNThaTTIxOC4zOCAtNjNBNTAgNTEuNSAwIDAgMCAxMjEuNjIgLTYzTDE0Ni4zMiAtNjNBMjYgMzEuNSAwIDAgMSAxOTMuNjggLTYzWk0xMjAuNjEgLTU4QTUwIDUxLjUgMCAxIDAgMjE5LjM5IC01OEwxOTUuMTUgLTU4QTI2IDMxLjUgMCAxIDEgMTQ0Ljg1IC01OFpNMjM0IC02M0wyMzQgLTEwMEwyNTggLTEwMEwyNTggLTkzLjk5QTUwIDUxLjUgMCAwIDEgMzMyLjM4IC02M0wzMDcuNjggLTYzQTI2IDMxLjUgMCAwIDAgMjYwLjMyIC02M1pNMjM0IDBMMjU4IDBMMjU4IC01OEwyMzQgLTU4Wk0zMTAgMEwzMzQgMEwzMzQgLTUwQTUwIDUxLjUgMCAwIDAgMzMzLjM5IC01OEwzMDkuMTUgLTU4QTI2IDMxLjUgMCAwIDEgMzEwIC01MFpNNDQ4IC02M0w0NDggLTEwMEw0MjQgLTEwMEw0MjQgLTkzLjk5QTUwIDUxLjUgMCAwIDAgMzQ5LjYyIC02M0wzNzQuMzIgLTYzQTI2IDMxLjUgMCAwIDEgNDIxLjY4IC02M1pNMzQ4LjYxIC01OEE1MCA1MS41IDAgMCAwIDQyNCAtNi4wMUw0MjQgMEw0NDggMEw0NDggLTU4TDQyMy4xNSAtNThBMjYgMzEuNSAwIDEgMSAzNzIuODUgLTU4Wk00OTIgLTYzTDUxOCAtNjNMNTE4IC0xMThMNTMyIC0xMThBNDYgNDggMCAwIDEgNTc3LjUxIC02M0w2MDMuNjQgLTYzQTcyIDcwIDAgMCAwIDUzMiAtMTQwTDQ5MiAtMTQwWk00OTIgMEw1MzIgMEE3MiA3MCAwIDAgMCA2MDIuOTMgLTU4TDU3Ni41NCAtNThBNDYgNDggMCAwIDEgNTMyIC0yMkw1MTggLTIyTDUxOCAtNThMNDkyIC01OFpNNzEwLjM4IC02M0E1MCA1MS41IDAgMCAwIDYxMy42MiAtNjNMNjM4LjMyIC02M0EyNiAzMS41IDAgMCAxIDY4NS42OCAtNjNaTTYxMi42MSAtNThBNTAgNTEuNSAwIDAgMCA3MDUuMTYgLTI0TDY3Ni42OCAtMjRBMjYgMzEuNSAwIDAgMSA2MzYuODUgLTQyTDcxMS4zOSAtNDJBNTAgNTEuNSAwIDAgMCA3MTEuMzkgLTU4Wk03MjYgLTYzTDc1MCAtNjNMNzUwIC0xNDhMNzI2IC0xNDhaTTcyNiAwTDc1MCAwTDc1MCAtNThMNzI2IC01OFpNNzY4IC02M0w3OTIgLTYzTDc5MiAtMTQ4TDc2OCAtMTQ4Wk03NjggMEw3OTIgMEw3OTIgLTU4TDc2OCAtNThaTTkwNSAtNjNMOTA1IC0xMDBMODgxIC0xMDBMODgxIC05My45OUE1MCA1MS41IDAgMCAwIDgwNi42MiAtNjNMODMxLjMyIC02M0EyNiAzMS41IDAgMCAxIDg3OC42OCAtNjNaTTgwNS42MSAtNThBNTAgNTEuNSAwIDAgMCA4ODEgLTYuMDFMODgxIDBMOTA1IDBMOTA1IC01OEw4ODAuMTUgLTU4QTI2IDMxLjUgMCAxIDEgODI5Ljg1IC01OFoiLz48L3N2Zz4K" alt="Dona Della" class="h-5 w-auto">
+          <span class="text-outline-variant" aria-hidden="true">·</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Anamnese Capilar</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Etapa 5 de 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da ficha: etapa 5 de 6">
+        <div class="h-full w-[83%] rounded-full bg-primary transition-colors duration-state-change"></div>
+      </div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-page-margin py-2xl pb-32 flex flex-col gap-2xl">
+      <section class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Seção 5 — Condições e procedimento</span>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          O que você percebe hoje nos fios?
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Marque apenas o que você observa no momento. Estas seleções orientam a avaliação no studio e não representam diagnóstico médico.
+        </p>
+      </section>
+
+      <!-- 8 Hair Conditions with Accessible Explanations -->
+      <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-sm">
+        <legend data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-xs">
+          Condições observadas atualmente (opcional)
+        </legend>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="queda" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Queda</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Perda acentuada de fios na escovação, travesseiro ou lavagem.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="seborreia" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Seborreia</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Oleosidade excessiva ou descamação visível no couro cabeludo.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="dermatite" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dermatite</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vermelhidão, coceira frequente ou áreas irritadas no couro cabeludo.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-primary-container border-[1.5px] border-primary cursor-pointer">
+          <input type="checkbox" name="condicoes" value="tricoptilose" checked class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Tricoptilose (pontas duplas)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Extremidades dos fios bipartidas, ressecadas ou desgastadas.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="tricotilomania" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tricotilomania</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hábito recorrente de puxar, torcer ou arrancar os próprios fios.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="pediculose" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pediculose</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Presença recente de piolhos ou lêndeas nos fios.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:border-primary">
+          <input type="checkbox" name="condicoes" value="triconodose" class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Triconodose (nós nos fios)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pequenos nós que se formam ao longo do comprimento do fio.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-md p-lg rounded-md bg-primary-container border-[1.5px] border-primary cursor-pointer">
+          <input type="checkbox" name="condicoes" value="tricorrexis" checked class="mt-0.5 w-5 h-5 rounded-sm text-primary border-outline focus:ring-primary bg-surface-container-low">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Tricorrexis nodosa (quebra dos fios)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pontos frágeis ou esbranquiçados onde o fio parte com facilidade.</span>
+          </div>
+        </label>
+      </fieldset>
+
+      <!-- Desired Procedure -->
+      <section class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Qual tratamento ou procedimento você deseja realizar? *
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mb-xs">
+            Descreva o objetivo principal da sua visita ou o serviço agendado.
+          </span>
+          <textarea rows="3" placeholder="Ex.: Tratamento de reconstrução e corte bordado para recuperar as pontas." class="w-full p-lg rounded bg-surface-container-low border border-primary text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">Quero fazer um tratamento de nutrição e reconstrução para recuperar a maciez das pontas e alinhar o corte.</textarea>
+        </label>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-[480px] mx-auto px-page-margin py-lg flex items-center gap-md">
+        <a href="../05-habitos-cuidados/HabitosCuidados.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Voltar</span>
+        </a>
+        <a href="../07-caracteristicas-cabelo/CaracteristicasCabelo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-espresso">
+          <span data-design-text-token="label-lg">Avançar para características</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
