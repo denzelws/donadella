@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dona Della — estudo de pares tipográficos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,500&family=Fraunces:opsz,wght,SOFT@9..144,500,50&family=Manrope:wght@400;500;600&family=Marcellus&family=Jost:wght@400;500;600&family=Instrument+Serif&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root {
+  --surface: #f7f3ee;
+  --surface-low: #fffdf9;
+  --on-surface: #302a27;
+  --on-surface-variant: #665d55;
+  --primary: #771c2c;
+  --outline-variant: #e8e0d8;
+  --chip: #efe8e0;
+}
+[data-pair="1"] { --title: 'Cormorant Garamond', serif; --title-w: 600; --title-s: 28px; --title-ls: -0.2px; --body: 'DM Sans', sans-serif; }
+[data-pair="2"] { --title: 'Newsreader', serif; --title-w: 500; --title-s: 26px; --title-ls: -0.4px; --body: 'DM Sans', sans-serif; }
+[data-pair="3"] { --title: 'Fraunces', serif; --title-w: 500; --title-s: 25px; --title-ls: -0.4px; --body: 'Manrope', sans-serif; }
+[data-pair="4"] { --title: 'Marcellus', serif; --title-w: 400; --title-s: 25px; --title-ls: 0px; --body: 'Jost', sans-serif; }
+[data-pair="5"] { --title: 'Instrument Serif', serif; --title-w: 400; --title-s: 30px; --title-ls: -0.3px; --body: 'Inter', sans-serif; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 390px;
+  height: 884px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--body);
+  display: flex;
+  flex-direction: column;
+}
+header {
+  height: 64px;
+  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--outline-variant);
+}
+header img { height: 17px; display: block; }
+header span { font-size: 13px; color: var(--on-surface-variant); letter-spacing: 0.2px; }
+main { padding: 124px 20px 0; flex: 1; }
+.eyebrow { font-size: 13px; color: var(--primary); font-weight: 500; letter-spacing: 0.1px; margin: 0 0 14px; }
+h1 {
+  font-family: var(--title);
+  font-weight: var(--title-w);
+  font-size: var(--title-s);
+  letter-spacing: var(--title-ls);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.lead { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); margin: 0 0 20px; }
+.card {
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: 20px 20px 24px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--outline-variant);
+}
+.card-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.chip { font-size: 12px; background: var(--chip); border-radius: 999px; padding: 3px 10px; }
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+li { display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+li svg { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--primary); }
+footer { padding: 0 20px 26px; text-align: center; }
+.button {
+  width: 100%; min-height: 48px; border: 0; border-radius: 10px;
+  background: var(--primary); color: #fff; font-family: var(--body);
+  font-size: 15px; font-weight: 500; letter-spacing: 0.1px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+footer p { font-size: 12px; line-height: 18px; color: var(--on-surface-variant); margin: 14px 18px 0; }
+.tag {
+  position: fixed; right: 20px; top: 76px;
+  font: 10px/1.3 ui-monospace, monospace; color: #8c827a; text-align: right;
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="../../../public/brand/dona-della-horizontal-bordo.svg" alt="Dona Della">
+  <span>Pré-atendimento</span>
+</header>
+<div class="tag" id="tag"></div>
+<main>
+  <p class="eyebrow">Cuidado individualizado</p>
+  <h1>Ficha de Anamnese Capilar</h1>
+  <p class="lead">Antes do seu atendimento presencial, conte um pouco sobre a história, os hábitos e as características do seu cabelo. Assim, preparamos a avaliação ideal para os seus fios.</p>
+  <section class="card">
+    <div class="card-head"><h2>Como funciona</h2><span class="chip">~4 min</span></div>
+    <ul>
+      <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="9" height="11" rx="1"/><path d="M7 4.5v5"/></svg>São 6 etapas curtas, pensadas para preencher com tranquilidade pelo celular.</li>
+      <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h10M2 6h10M2 9h6M10 9l1.5 2 1.5-2"/></svg>Suas respostas ficam salvas enquanto você avança ou volta entre as seções.</li>
+      <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1.5l5 2v3.5c0 3-2.2 4.8-5 5.5-2.8-.7-5-2.5-5-5.5V3.5z"/><path d="M4.8 7l1.6 1.6L9.4 5.6"/></svg>Você revisa tudo antes de confirmar o envio para a profissional.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <button class="button">Iniciar preenchimento <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  <p>Suas informações são confidenciais e usadas apenas para o seu atendimento.</p>
+</footer>
+<script>
+  const pairs = {
+    1: 'Cormorant Garamond + DM Sans',
+    2: 'Newsreader + DM Sans',
+    3: 'Fraunces + Manrope',
+    4: 'Marcellus + Jost',
+    5: 'Instrument Serif + Inter'
+  };
+  const p = new URLSearchParams(location.search).get('pair') || '1';
+  document.body.dataset.pair = p;
+  document.getElementById('tag').textContent = p + ' · ' + pairs[p];
+</script>
+</body>
+</html>

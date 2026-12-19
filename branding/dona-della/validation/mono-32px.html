@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;font:13px/1.5 system-ui,sans-serif;color:#111;background:#fff;width:1500px}
+header{padding:24px 32px 8px}h1{font-size:20px;margin:0}p{margin:4px 0;color:#555}
+section{padding:16px 32px;border-top:1px solid #e3e3e3}
+h2{font-size:15px;margin:0 0 12px}.grid{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.cell{text-align:center}.cell img{display:block;background:#fff}
+.cap{font-size:11px;color:#888;margin-top:6px}
+.dark{background:#111;padding:18px 24px;display:flex;gap:28px;align-items:flex-end}
+.dark .cap{color:#aaa}.dark img{background:transparent}
+.note{font-size:12px;color:#666;max-width:900px}
+.px32 img{image-rendering:auto}
+</style></head><body>
+<header><h1>Validação monocromática — Linha de luz V3</h1>
+<p>Assinatura principal: wordmark completo. DD reservado para 16 px. Sem alteração de geometria.</p></header>
+<section><h2>1 · Escada do wordmark regular (altura do lockup)</h2><div class="grid px32" id="g1"></div>
+<p class="note">Leitura: a linha de luz (5 un. em ~140 de altura ≈ 3,6%) deve permanecer visível até 48 px; em 32 px espera-se afinamento por antialiasing.</p></section>
+<section><h2>2 · Corte pequeno — mesma escada</h2><div class="grid" id="g2"></div>
+<p class="note">Corte pequeno: linha de 9 un. + espaçamento aberto. Uso prescrito abaixo de ~40 px de altura.</p></section>
+<section><h2>3 · Comparação lado a lado a 32 px de altura (ampliado 4× para inspeção)</h2><div class="grid" id="g3"></div></section>
+<section><h2>4 · DD a 32 px e 16 px (tamanho real + ampliado)</h2><div class="grid" id="g4"></div></section>
+<section><h2>5 · Reverso (fundo #111)</h2><div class="dark" id="g5"></div></section>
+<script>
+const H='../concepts/c-luz/';
+function img(src,h){return `<div class="cell"><img src="${H+src}" style="height:${h}px"><div class="cap">${src.replace('dona-della-v3-','')} · ${h}px</div></div>`}
+g1.innerHTML=[96,64,48,32,24,16].map(h=>img('dona-della-v3-horizontal.svg',h)).join('');
+g2.innerHTML=[96,64,48,32,24,16].map(h=>img('dona-della-v3-horizontal-small.svg',h)).join('');
+g3.innerHTML=img('dona-della-v3-horizontal.svg',32)+img('dona-della-v3-horizontal.svg',128)+img('dona-della-v3-horizontal-small.svg',32)+img('dona-della-v3-horizontal-small.svg',128);
+g4.innerHTML=img('dona-della-v3-monogram.svg',32)+img('dona-della-v3-monogram.svg',64)+img('dona-della-v3-monogram-small.svg',16)+img('dona-della-v3-monogram-small.svg',64)+img('dona-della-v3-monogram.svg',16)+img('dona-della-v3-monogram.svg',64);
+g5.innerHTML=[['dona-della-v3-horizontal.svg',40],['dona-della-v3-horizontal-small.svg',40],['dona-della-v3-stacked.svg',64],['dona-della-v3-monogram.svg',40]].map(([s,h])=>`<div class="cell"><img src="${H+s}" style="height:${h}px;filter:invert(1)"><div class="cap">${s.replace('dona-della-v3-','')}</div></div>`).join('');
+</script></body></html>

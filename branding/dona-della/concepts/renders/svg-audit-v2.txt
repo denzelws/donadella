@@ -1,0 +1,65 @@
+
+=== a-hastes-continuous.svg  (1251 bytes)
+viewBox -25.32 -235.32 889.64 261.64 · aspect 3.4 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 85
+margins L25.3 R25.3 T25.3 B25.3 · bbox fill 0.761
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== a-hastes-monogram.svg  (357 bytes)
+viewBox -25.92 -235.92 267.84 261.84 · aspect 1.023 (square)
+colours 1: #000000 · gradients 0 · anchors 20
+margins L25.9 R25.9 T25.9 B25.9 · bbox fill 0.647
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== a-hastes-spaced.svg  (1130 bytes)
+viewBox -25.32 -235.32 980.64 261.64 · aspect 3.748 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 83
+margins L25.3 R25.3 T25.3 B25.3 · bbox fill 0.765
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== b-nucleo-continuous.svg  (1253 bytes)
+viewBox -20.64 -192.64 772.28 213.28 · aspect 3.621 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 85
+margins L20.6 R20.6 T20.6 B20.6 · bbox fill 0.763
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== b-nucleo-monogram.svg  (483 bytes)
+viewBox -22.08 -194.08 228.16 216.16 · aspect 1.056 (square)
+colours 1: #000000 · gradients 0 · anchors 31
+margins L22.1 R22.1 T22.1 B22.1 · bbox fill 0.642
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== b-nucleo-spaced.svg  (1276 bytes)
+viewBox -20.64 -192.64 813.28 213.28 · aspect 3.813 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 103
+margins L20.6 R20.6 T20.6 B20.6 · bbox fill 0.766
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== c-luz-continuous.svg  (1439 bytes)
+viewBox -18.36 -170.36 906.72 189.72 · aspect 4.779 (extra-wide)
+colours 1: #000000 · gradients 0 · anchors 85
+margins L18.4 R18.4 T18.4 B18.4 · bbox fill 0.774
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 98/100 (heuristic)
+
+=== c-luz-monogram.svg  (666 bytes)
+viewBox -27.6 -167.6 285.2 195.2 · aspect 1.461 (wide)
+colours 1: #000000 · gradients 0 · anchors 40
+margins L27.6 R27.6 T27.6 B27.6 · bbox fill 0.578
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+production-readiness score: 99/100 (heuristic)
+
+=== c-luz-spaced.svg  (1447 bytes)
+viewBox -18.36 -170.36 954.72 189.72 · aspect 5.032 (extra-wide)
+colours 1: #000000 · gradients 0 · anchors 103
+margins L18.4 R18.4 T18.4 B18.4 · bbox fill 0.775
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 98/100 (heuristic)

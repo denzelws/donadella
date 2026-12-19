@@ -1,0 +1,35 @@
+
+=== dona-della-v3-horizontal-small.svg  (1544 bytes)
+viewBox -27 -175 1041 204 · aspect 5.103 (extra-wide)
+colours 1: #000000 · gradients 0 · anchors 130
+margins L27.0 R27.0 T27.0 B27.5 · bbox fill 0.695
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 99/100 (heuristic)
+
+=== dona-della-v3-horizontal.svg  (1533 bytes)
+viewBox -27 -175 959 204 · aspect 4.701 (extra-wide)
+colours 1: #000000 · gradients 0 · anchors 130
+margins L27.0 R27.0 T27.0 B27.5 · bbox fill 0.692
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 99/100 (heuristic)
+
+=== dona-della-v3-monogram-small.svg  (499 bytes)
+viewBox -26 -166 291 191 · aspect 1.524 (wide)
+colours 1: #000000 · gradients 0 · anchors 36
+margins L26.0 R25.0 T26.0 B25.0 · bbox fill 0.605
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== dona-della-v3-monogram.svg  (489 bytes)
+viewBox -26 -166 287 191 · aspect 1.503 (wide)
+colours 1: #000000 · gradients 0 · anchors 36
+margins L26.0 R25.0 T26.0 B25.0 · bbox fill 0.603
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== dona-della-v3-stacked.svg  (1576 bytes)
+viewBox -59 -383 566 443 · aspect 1.278 (wide)
+colours 1: #000000 · gradients 0 · anchors 130
+margins L59.0 R59.0 T59.0 B58.5 · bbox fill 0.582
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
