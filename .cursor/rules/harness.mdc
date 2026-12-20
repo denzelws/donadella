@@ -1,12 +1,15 @@
 ---
-description: Harness do prototipo - escopo, autonomia e validacao
+description: Harness da Leva 1 - escopo, autonomia e validacao
 alwaysApply: true
 ---
 
-# Harness Protótipo
+# Harness Leva 1
 
-- Fonte: docs/01-08 + HARNESS.md congelados.
-- Só protótipo. Não implementar MVP (login, painel, token, banco, fotos, teste).
-- P0-P8, uma etapa por vez, com aprovação humana entre etapas.
-- Só dados fictícios. Sem automação sobre teste de mechas.
+- Fonte do protótipo: docs/01-08. Backlog: docs/09-discovery.md. Execução: HARNESS.md.
+- Leva 1 só em release/leva-1. Não alterar demo. Sem PR e sem push para main ou demo.
+- Só critérios com status aprovado no tracker.
+- A aprovação humana entre critérios é o merge do PR.
+- Nova dependência, mudança destrutiva (incluindo migration que apaga dados) e impacto relevante exigem aprovação humana.
+- Só dados fictícios até o portão. Sem automação sobre teste de mechas.
+- Configuração sensível nunca commitada.
 - Silêncio não é aprovação. Fora do escopo = proposta, sem auto-implementar.

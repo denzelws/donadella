@@ -1,10 +1,19 @@
-# AGENTS.md — Anamnese Capilar (protótipo)
+# AGENTS.md — Anamnese Capilar
 
-Fonte de verdade: `docs/01–08` congelados + `HARNESS.md`.
+Fonte de verdade do protótipo: `docs/01–08` congelados.
+Fonte de verdade do backlog: `docs/09-discovery.md`.
+Governança de execução: `HARNESS.md`.
+Especificação da Leva 1: `docs/leva-1/especificacao.md`.
+Tracker da Leva 1: `docs/leva-1/tracker.md`.
 
-- Objetivo atual: apenas protótipo funcional em Angular mobile-first.
-- MVP completo é evolução futura: não implementar login, painel, tokens, banco, fotos, teste.
-- Dados fictícios sempre. Sem dados reais.
-- Teste de mechas: sem automação; decisão humana fora do protótipo.
-- Trabalhar em P0–P8, uma etapa por vez, com relatório e aprovação humana.
+- Objetivo atual: Leva 1 do MVP em `release/leva-1`.
+- `main` vira produção só depois do merge da Leva 1.
+- Não alterar o branch `demo`.
+- Só critérios com status `aprovado` no tracker.
+- A aprovação humana entre critérios é o merge do PR.
+- Nova dependência, mudança destrutiva (incluindo migration que apaga dados) e impacto relevante exigem aprovação humana.
+- Dados fictícios em seeds, fixtures, testes, logs e screenshots.
+- Configuração sensível nunca é commitada.
+- Teste de mechas: sem automação; decisão humana.
+- Agentes: backend, frontend e revisão/testes. Revisão não implementa o que revisa.
 - Silêncio não é aprovação.

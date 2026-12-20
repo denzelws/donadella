@@ -1,79 +1,42 @@
-# Harness — Etapa 5 (fonte de verdade: docs/01–08 congelados)
+# Harness — Leva 1 do MVP
+
+Fonte de verdade do protótipo e da demo: `docs/01`–`08`.
+Fonte de verdade do backlog: `docs/09-discovery.md`.
+Especificação da Leva 1: `docs/leva-1/especificacao.md`.
+Tracker da Leva 1: `docs/leva-1/tracker.md`.
+`main` só vira produção depois do merge da Leva 1.
+O branch `demo` permanece o protótipo público e não é alterado.
 
 ## Comportamento do agente
-- Escopo congelado no protótipo. MVP é evolução futura, não implementar.
-- Implementação incremental P0–P8, uma etapa por vez, sem antecipar a próxima.
+- Trabalho da Leva 1 somente em `release/leva-1`, criada a partir de `main`.
+- Só critérios com status `aprovado` no tracker.
+- A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
+- Leva 2 permanece fora.
+- D1 e D4 em sequência. Migration nova é serializada.
+- PR de critério só para `release/leva-1`. Sem PR e sem push para `main` ou `demo`.
+- O PR `release/leva-1` → `main` só é preparado como draft quando o responsável pedir. Merge é humano.
 - Usar apenas dados fictícios em exemplos e testes. Sem dados reais de saúde.
-- Sem lógica automática sobre teste de mechas. Decisão é humana, fora do protótipo.
+- Sem lógica automática sobre teste de mechas. Decisão é humana.
+- Limite de tentativas, limites de foto, prazo da foto, duração da sessão e e-mail da lista de permitidos são configuração. Nunca commitados. Valores pendentes.
 
 ## Limites de autonomia
-- Autonomia total dentro da etapa aprovada para arquivos e detalhes rotineiros.
-- Exigir aprovação humana para: mudança crítica/destrutiva, fora do escopo,
-  impacto relevante, nova dependência, decisão de MVP antecipada.
-- Silêncio nunca é aprovação. Sem aprovação explícita, não avança etapa.
-  A aprovação explícita da etapa concluída equivale ao aceite da entrega
-  e à autorização para iniciar imediatamente a próxima etapa prevista,
-  sem segunda confirmação.
+- Autonomia total dentro do critério aprovado para arquivos e detalhes rotineiros.
+- Exigir aprovação humana para: nova dependência, mudança destrutiva (incluindo migration que apaga dados), impacto relevante, critério sensível e merge para `main`.
+- Silêncio nunca é aprovação. Sem merge do PR, o critério seguinte não inicia.
+- Dúvida de regra de negócio: perguntar. Não decidir sozinho.
 
-## Testes e validações por etapa
-- Build + verificação manual mobile 360px por etapa.
-- Critérios de docs/06-criterios-aceite.md como checklist obrigatório.
-- CA-TM03: nenhuma regra automatizada sobre teste (verificação funcional).
+## Testes e validações
+- Cada critério tem teste que o prova.
+- PR de critério: install reproduzível, typecheck, lint, unit e build.
+- Critério sensível: também Postgres, migration do zero, teste da regra e varredura de segredos.
+- Mutation testing é requisito nos módulos críticos do PR final para `main`.
+- Critérios de `docs/06` valem só para a demo do protótipo.
+- CA-TM03: nenhuma regra automatizada sobre teste.
 
-## Controle de escopo
-- Necessidade não prevista = proposta de alteração, sem implementação automática.
-- Documentar hipótese em 08, nunca converter em requisito sem aprovação.
-
-## Relatório de encerramento de etapa (modelo obrigatório)
-
-Todo encerramento de etapa (P0–P8) segue este modelo, nesta ordem.
-Protocolo de execução e governança — não altera docs/01–08.
-
-1. Feito — funcionalidades implementadas; arquivos criados e alterados.
-2. Critérios atendidos — checklist de docs/06, build, testes automatizados.
-3. Limitações — escopo proposto, placeholders restantes, decisões adiadas.
-4. Análise crítica — avaliação técnica e funcional da entrega:
-   funcionalidades efetivas, aderência a requisitos e aceite, qualidade e
-   organização do código, reutilização de componentes e serviços,
-   validações e estados extremos, acessibilidade e responsivo, problemas,
-   riscos e inconsistências, oportunidades de melhoria. Separar em:
-   - Impeditivos — bloqueiam a aprovação.
-   - Recomendadas — não obrigatórias; nunca auto-implementar, só propor.
-   - Futuras — fora do escopo atual.
-5. Commits sugeridos — mensagens em inglês, Conventional Commits
-   (`feat`, `fix`, `refactor`, `test`, `style`, `docs`, `chore`): mensagem
-   completa, classificação justificada, arquivos relacionados, recomendação
-   de agrupamento (único ou separados). Os commits são executados pelo
-   agente logo após a aprovação da etapa, exatamente como sugeridos no
-   relatório — salvo veto ou ajuste expresso na mensagem de aprovação.
-   Nova autorização separada só é pedida se o conteúdo dos commits mudar
-   depois de apresentado.
-6. QA manual — roteiro executável sem conhecimento técnico, com casos de
-   ID único (`QA-Pn-nn`): cenário, pré-condições, passos, resultado
-   esperado, campo para observado, status inicial `Pendente`. Cobrir
-   positivo, negativo, validações, navegação, preservação de estado e
-   responsividade, conforme a etapa. QA manual nunca aprovado só por
-   testes automatizados.
-7. Portão de aprovação — três validações explícitas e distintas:
-   (a) testes automatizados do agente, (b) análise técnica e revisão,
-   (c) QA manual do responsável. A etapa só é aprovada com autorização
-   explícita; a próxima não inicia com pendências impeditivas ou sem
-   aprovação. A aprovação dispara, nesta ordem: (a) registro da etapa
-   como aprovada, (b) execução dos commits sugeridos no relatório,
-   (c) início imediato da próxima etapa prevista.
-   Aguardar aprovação, ajustes ou rejeição.
-
-## Progressão entre etapas
-
-- A aprovação de Pn equivale ao aceite de Pn e autoriza somente Pn+1
-  (a próxima prevista) — nunca as demais.
-- Execução continua uma etapa por vez, sem pular; a próxima só inicia
-  após aprovação da anterior.
-- Ao concluir cada etapa, apresentar o relatório completo e aguardar avaliação.
-- Interromper e pedir autorização específica diante de: alteração de
-  requisitos ou escopo congelado; decisão técnica relevante não prevista;
-  nova dependência sujeita a aprovação; ação destrutiva ou mudança
-  crítica; antecipação de funcionalidade futura; impedimento que exija
-  decisão humana.
-- O roteiro de QA integra o relatório com casos pendentes; a aprovação
-  após as validações dispara commits e a próxima etapa automaticamente.
+## Relatório por critério
+1. Feito — o que o critério entregou.
+2. Teste que prova — evidência automatizada.
+3. Diagrama de estados da regra tocada.
+4. Limitações e pendências.
+5. QA manual, quando o critério pedir tela ou login real.
+6. Portão humano — o merge do PR na `release/leva-1`.
