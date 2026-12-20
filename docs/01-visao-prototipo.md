@@ -1,7 +1,7 @@
 # 01 — Visão do Protótipo (congelada)
 
 ## Produto
-Aplicação web mobile-first em Angular para formulário de anamnese capilar.
+Aplicação web mobile-first em Angular. A tela inicial é a Ficha de Anamnese, o formulário que abre na interface. Anamnese é o ato de preenchê-la.
 
 ## Objetivo da primeira entrega
 Disponibilizar um demo funcional em endereço público e fixo para que a
@@ -11,7 +11,7 @@ como se fosse uma cliente.
 ## Usuários e contexto
 - Cliente preenche pelo celular antes de uma mudança capilar.
 - Profissional capilar avalia o histórico para decidir os próximos passos.
-- Hoje o processo é em papel: duplo deslocamento, perda de fichas,
+- Hoje o processo é em papel: duplo deslocamento, perda das fichas de papel,
   dificuldade de busca (~50 clientes), bloco pesado, risco de molhar/cair química.
 
 ## Fluxo futuro (referência, fora do protótipo)
