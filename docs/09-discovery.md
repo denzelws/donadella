@@ -1,25 +1,27 @@
-# 09 — Síntese temporária da discovery
+# 09 — Discovery
 
-Status: rascunho temporário. Não é o doc 09 congelado. Não aprova a Discovery
-inteira. A ordem do backlog, na seção 6, é a source of truth do backlog.
-`docs/02`–`08` e `HARNESS.md` não foram reescritos. Este arquivo só vira o
-doc 09 depois de aprovação humana explícita.
+Status: Discovery fechada em 2026-12-20, por aprovação humana explícita.
+Este arquivo registra o entendimento da Discovery e a ordem do backlog do MVP.
+A seção 6 é a source of truth do backlog.
+O protótipo continua governado por `docs/01`–`08` e `HARNESS.md`.
+`docs/02`–`08` e `HARNESS.md` não foram reescritos.
+O fechamento da Discovery não autoriza implementação do MVP agora.
 
 Camadas neste arquivo:
 
 - **Protótipo congelado** — só a demonstração de preenchimento que
   `docs/01-visao-prototipo.md` e o Harness já fixam.
-- **Discovery operacional** — decisões desta sessão, ainda não aprovadas.
-- **dores-grill** — quatro resoluções de vocabulário do protótipo, registradas
-  abaixo, também sem aprovação de documento.
+- **Discovery operacional** — decisões aprovadas no fechamento.
+- **dores-grill** — quatro resoluções de vocabulário do protótipo, aprovadas
+  no fechamento.
 
-## Análise (não é decisão nova)
+## Análise
 
 A rodada 1 estreitou o rótulo **protótipo congelado** para a demonstração de
 preenchimento em `docs/01-visao-prototipo.md` e `HARNESS.md`. Token de 7 dias
 foi para D1. A avaliação em 3 possibilidades e 2 caminhos foi para D4. A
 fidelidade de 6 estrelas foi para D6–D8. A criação visual do Stitch foi para
-as pendências 2 e 3. Nada disso aprova a Discovery.
+as pendências 2 e 3.
 
 As rotas atuais do protótipo continuam `/anamnese`, `/revisao` e `/conclusao`,
 sem `:token` e sem `/admin` (`docs/05`). `docs/02` item 11 ainda diz
@@ -27,10 +29,10 @@ sem `:token` e sem `/admin` (`docs/05`). `docs/02` item 11 ainda diz
 persistência". A resolução Q2, abaixo, fixa o sentido do protótipo sem editar
 esse doc.
 
-## Síntese da discovery — para sua aprovação
+## Síntese da discovery — aprovada
 
-Três rodadas concluídas, nenhuma linha de código tocada nesta síntese. Abaixo,
-o entendimento compartilhado, ainda sem aprovação.
+Três rodadas concluídas. Nenhuma linha de código do MVP foi tocada neste
+fechamento.
 
 ### 1. Decisões anteriores preservadas (não reabertas)
 
@@ -47,7 +49,7 @@ caminhos (D4); fidelidade de 6 estrelas até o presente (D6–D8); criação vis
 do Stitch (pendências 2 e 3). Sem multi-profissional e sem app nativo ficam
 fora das duas levas, e não neste rótulo.
 
-### 2. Novas decisões desta sessão
+### 2. Decisões da Discovery
 
 A ordem em que entram no desenvolvimento está na seção 6, source of truth do
 backlog. Nenhuma delas autoriza implementação agora.
@@ -101,7 +103,10 @@ Validade das estrelas; automação de WhatsApp ("analisar posteriormente"); bot
 de áudio (backlog sem escopo); reabertura de links; portal da cliente;
 métricas/indicadores do negócio.
 
-### 4. Pendências impeditivas (nada disso vira código sem elas)
+### 4. Pendências que seguem depois do fechamento
+
+Estas pendências não reabrem a Discovery. Nada do MVP vira código de cliente
+real sem elas, quando couber.
 
 1. **Jurídico:** base legal e consentimento para dados sensíveis; política do
    sinal não-devolvido (e cancelamento pela profissional × pela cliente);
@@ -179,8 +184,7 @@ Decisões fechadas da Leva 1, ainda sem código:
 
 ## dores-grill
 
-Resoluções de vocabulário do protótipo. Registradas. Não promovem este
-arquivo a fonte congelada.
+Resoluções de vocabulário do protótipo. Aprovadas no fechamento da Discovery.
 
 **Q1.** Ficha de Anamnese é o formulário que abre na interface. Ficha é o
 artefato. Anamnese é o processo de preenchê-la. Não são sinônimos.
@@ -211,4 +215,4 @@ nada persiste.
 - `docs/02` pede confirmação "antes do envio" e, no item seguinte, conclusão
   sem persistência.
 
-Nenhuma dessas telas foi alterada ao registrar isto.
+Nenhuma dessas telas foi alterada no fechamento. A demo permanece como está.
