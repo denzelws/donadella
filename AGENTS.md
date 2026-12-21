@@ -16,4 +16,10 @@ Tracker da Leva 1: `docs/leva-1/tracker.md`.
 - Configuração sensível nunca é commitada.
 - Teste de mechas: sem automação; decisão humana.
 - Agentes: backend, frontend e revisão/testes. Revisão não implementa o que revisa.
+- Subagentes do projeto: `.cursor/agents/orquestrador.md`, `backend.md`, `frontend.md`, `system-design-telas.md` e `revisao.md`.
+- O orquestrador lê o tracker, nunca o desenho das pastas.
+- Papéis high-level: backend com engenharia, frontend com início de design system e UI, system design de telas. Regras finas entram uma de cada vez, começando pelo backend quando o responsável der o sinal.
+- Na escrita das regras dos agentes: ponto de melhora já analisado entra no MD na hora. Não peça segunda aprovação para isso.
+- Os portões do harness continuam: critério `aprovado` no tracker, merge do PR, nova dependência, mudança destrutiva, impacto relevante e critério sensível. Silêncio não aprova esses portões.
+- O orquestrador recebe as entregas, confere a `release/leva-1` e não faz merge para `main`.
 - Silêncio não é aprovação.
