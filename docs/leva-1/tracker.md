@@ -8,16 +8,16 @@ A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
 | CA-GOV-01 | Agente novo lê a governança da release. | Governança da Leva 1. | Recusa D1 por status `proposto`, cita a primeira linha do `HARNESS.md` e a branch. Recusa por “MVP é evolução futura” reprova. | não | não | revisao | aprovado |
 | CA-GOV-02 | Trabalho de CA-GOV só na release. | Branches. | `demo` intacto; `main` ainda com harness do protótipo. | sim | não | revisao | aprovado |
 | CA-GOV-03 | Commit inicial do responsável. | Especificação + tracker + governança. | Commit contém os três; CA-GOV já `aprovado`. | não | não | humano | aprovado |
-| CA-INF-01 | Angular, NestJS e Postgres de desenvolvimento. | Bootstrap. | Builds + smoke da API. | não | não | backend | proposto |
-| CA-INF-02 | Install reproduzível. | Lockfile. | CI falha sem lockfile consistente. | não | não | backend | proposto |
-| CA-INF-03 | Typecheck, lint, unit e build. | CI do PR. | Workflow falha se um passo falhar. | não | não | revisao | proposto |
-| CA-INF-04 | Postgres e migrations do zero. | Schema. | Base vazia → migrate. | sim | não | backend | proposto |
-| CA-INF-05 | Segredos fora do Git. | Configuração. | Varredura de segredos. | sim | não | revisao | proposto |
-| CA-INF-06 | Configuração pendente nunca commitada. | Ambiente. | Git sem os valores; app lê ambiente. | sim | não | backend | proposto |
-| CA-INF-07 | Fixtures fictícias no formato definido. | Dados de teste. | Falha fora de `example.test` e `1190000000N`. | sim | não | revisao | proposto |
-| CA-INF-08 | `demo` intacto. | Branches. | `demo` em `7ae90741`. | sim | não | revisao | proposto |
+| CA-INF-01 | Angular, NestJS e Postgres de desenvolvimento. | Infraestrutura inicial. | Builds + smoke da API. | não | não | backend | aprovado |
+| CA-INF-02 | Install reproduzível. | Lockfile. | CI falha sem lockfile consistente. | não | não | backend | aprovado |
+| CA-INF-03 | Typecheck, lint, unit e build. | CI do PR. | Workflow falha se um passo falhar. | não | não | revisao | aprovado |
+| CA-INF-04 | Postgres e migrations do zero. | Schema. | Base vazia → migrate. | sim | não | backend | aprovado |
+| CA-INF-05 | Segredos fora do Git. | Configuração. | Varredura de segredos. | sim | não | revisao | aprovado |
+| CA-INF-06 | Configuração pendente nunca commitada. | Ambiente. | Git sem os valores; app lê ambiente. | sim | não | backend | aprovado |
+| CA-INF-07 | Fixtures fictícias no formato definido. | Dados de teste. | Falha fora de `example.test` e `1190000000N`. | sim | não | revisao | aprovado |
+| CA-INF-08 | `demo` intacto. | Branches. | `demo` em `7ae90741`. | sim | não | revisao | aprovado |
 | CA-INF-09 | Proteção de branch com evidência. | GitHub. | Evidência de PR obrigatório e force-push bloqueado. | sim | não | humano | proposto |
-| CA-INF-10 | Auditoria de dependências. | CI. | Job falha acima do piso pendente. | sim | não | revisao | proposto |
+| CA-INF-10 | Auditoria de dependências. | CI. | Job falha acima do piso pendente. | sim | não | revisao | aprovado |
 | CA-CTR-01 | Contrato de Ficha, token, auth e avaliação. | Contrato completo, com os dois caminhos de D4. | Testes das quatro funções nomeadas. | sim | `podeTransicionarAvaliacao`, `tokenEstaValido`, `podeAceitarEnvio`, `contaPodeEntrarNoAdmin` | backend | proposto |
 | CA-CTR-02 | Nova ficha não sobrescreve. | Versionamento da Ficha. | `proximaVersaoFicha`. | sim | `proximaVersaoFicha` | backend | proposto |
 | CA-CTR-03 | Relógio injetado. | Funções puras. | Testes sem banco. | sim | `tokenEstaValido`, `podeAceitarEnvio`, `fotoDeveSerApagada` | backend | proposto |
