@@ -1,6 +1,11 @@
 # Modelo de PR da Leva 1
 
-Use este modelo em todo PR para `release/leva-1`.
+O agente trabalha em branch própria e entrega direto na `release/leva-1`.
+Antes de entregar, roda typecheck, lint, testes e build localmente.
+A `release/leva-1` não exige pull request. A proteção bloqueia force-push e deleção.
+O merge humano é o PR `release/leva-1` → `main`.
+Esse PR exige pull request, CI completo e mutation testing.
+Use este modelo nesse PR.
 O Mermaid entra só se a mudança tiver média complexidade: fluxo, estado, token, login, envio, foto ou migration.
 PR trivial, como texto ou tracker, pode ir sem diagrama.
 
@@ -45,18 +50,22 @@ Somente fictícios.
 O que ficou de propósito para depois.
 
 ## CI
-Informativo neste MVP. Não barra o merge.
+Na entrega para a `release/leva-1`: typecheck, lint, testes e build locais.
+No PR `release/leva-1` → `main`: CI completo e mutation testing barram o merge.
 ```
 
 ## Regras leves do PR
 
-- Base: `release/leva-1`
-- Um bloco revisável por PR
+- Entrega direta na `release/leva-1`, a partir de branch própria
+- Antes: typecheck, lint, testes e build locais
+- `release/leva-1`: sem pull request obrigatório; bloqueia force-push e deleção
+- Merge humano no PR `release/leva-1` → `main`
+- Esse PR exige pull request, CI completo e mutation testing
+- Um bloco revisável
 - Linguagem fácil nas etapas
 - Sem redesign de marca
 - Sem dado real
-- Merge do responsável
-- Sem PR para `main` ou `demo`
+- Sem push para `demo`
 
 ## Exemplo curto, CA-INF
 
@@ -75,14 +84,15 @@ Sobe a base da Leva 1: Angular, NestJS, Postgres e CI simples.
 
 ```mermaid
 flowchart TD
-  A[PR para release/leva-1] --> B[Install]
-  B --> C[Typecheck lint unit build]
-  C --> D[API saúde]
-  D --> E[Postgres e migration]
+  A[Branch própria] --> B[Typecheck lint testes build]
+  B --> C[Entrega direta na release]
+  C --> D[PR da release para a main]
+  D --> E[CI completo e mutation testing]
 ```
 
 ## Como provar
-CI do PR e smoke local da API.
+Typecheck, lint, testes e build locais antes da entrega na release.
+No PR para a main: CI completo e mutation testing.
 
 ## Sensível?
 sim — migration e configuração
@@ -94,5 +104,6 @@ Somente fictícios.
 Token, login, ficha persistida e foto.
 
 ## CI
-Informativo.
+Na release, as checagens são locais.
+Na main, CI completo e mutation testing barram o merge.
 ```

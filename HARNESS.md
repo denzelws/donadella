@@ -9,11 +9,14 @@ O branch `demo` permanece o protótipo público e não é alterado.
 
 ## Comportamento do agente
 - Trabalho da Leva 1 somente em `release/leva-1`, criada a partir de `main`.
+- O agente trabalha em branch própria e entrega direto na `release/leva-1`.
+- Antes de entregar, roda localmente typecheck, lint, testes e build.
+- A `release/leva-1` não exige pull request. A proteção bloqueia force-push e deleção.
 - Só critérios com status `aprovado` no tracker.
-- A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
 - Leva 2 permanece fora.
 - D1 e D4 em sequência. Migration nova é serializada.
-- PR de critério só para `release/leva-1`. Sem PR e sem push para `main` ou `demo`.
+- Sem push para `main` ou `demo`.
+- O merge humano é o PR `release/leva-1` → `main`. Esse PR exige pull request, CI completo e mutation testing.
 - O PR `release/leva-1` → `main` só é preparado como draft quando o responsável pedir. Merge é humano.
 - Usar apenas dados fictícios em exemplos e testes. Sem dados reais de saúde.
 - Sem lógica automática sobre teste de mechas. Decisão é humana.
@@ -22,14 +25,14 @@ O branch `demo` permanece o protótipo público e não é alterado.
 ## Limites de autonomia
 - Autonomia total dentro do critério aprovado para arquivos e detalhes rotineiros.
 - Exigir aprovação humana para: nova dependência, mudança destrutiva (incluindo migration que apaga dados), impacto relevante, critério sensível e merge para `main`.
-- Silêncio nunca é aprovação. Sem merge do PR, o critério seguinte não inicia.
+- Silêncio nunca é aprovação. O critério seguinte só inicia com status `aprovado`. O merge humano fica no PR `release/leva-1` → `main`.
 - Dúvida de regra de negócio: perguntar. Não decidir sozinho.
 
 ## Testes e validações
 - Cada critério tem teste que o prova.
-- PR de critério: install reproduzível, typecheck, lint, unit e build.
+- Antes de entregar na `release/leva-1`: typecheck, lint, testes e build locais.
 - Critério sensível: também Postgres, migration do zero, teste da regra e varredura de segredos.
-- Mutation testing é requisito nos módulos críticos do PR final para `main`.
+- No PR `release/leva-1` → `main`: CI completo e mutation testing nos módulos críticos.
 - Critérios de `docs/06` valem só para a demo do protótipo.
 - CA-TM03: nenhuma regra automatizada sobre teste.
 
@@ -39,4 +42,4 @@ O branch `demo` permanece o protótipo público e não é alterado.
 3. Diagrama de estados da regra tocada.
 4. Limitações e pendências.
 5. QA manual, quando o critério pedir tela ou login real.
-6. Portão humano — o merge do PR na `release/leva-1`.
+6. Portão humano — o merge do PR `release/leva-1` → `main`.
