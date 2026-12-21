@@ -8,8 +8,25 @@
 
 # Node
 /node_modules
+/api/node_modules
+/api/dist
+/api/coverage
 npm-debug.log
 yarn-error.log
+
+# Local secrets and pending config
+.env
+.env.*
+!.env.example
+/api/.env
+/api/.env.*
+!/api/.env.example
+
+# Local agent notes; never commit
+/.local/
+
+# Local Postgres data directory
+/.pgdata
 
 # IDEs and editors
 .idea/

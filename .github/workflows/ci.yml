@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [release/leva-1, main]
+  push:
+    branches: [release/leva-1]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx ng test --watch=false
+      - run: npx ng build
+      - run: npm audit --audit-level=high
+      - run: node scripts/check-secrets.mjs
+      - run: node scripts/check-pending-config.mjs
+      - run: node scripts/check-fictitious-fixtures.mjs
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: anamnese
+          POSTGRES_PASSWORD: anamnese
+          POSTGRES_DB: anamnese
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U anamnese -d anamnese"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://anamnese:anamnese@localhost:5432/anamnese
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+        working-directory: api
+      - run: npm run typecheck
+        working-directory: api
+      - run: npm run lint:ci
+        working-directory: api
+      - run: npm test
+        working-directory: api
+      - run: npm run test:e2e
+        working-directory: api
+      - run: npm run build
+        working-directory: api
+      - run: npm run smoke
+        working-directory: api
+      - run: npm run migrate
+        working-directory: api
+      - run: npm run check:schema
+        working-directory: api
+      - run: npm audit --audit-level=high
+        working-directory: api

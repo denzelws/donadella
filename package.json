@@ -6,7 +6,16 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "api:start": "npm --prefix api run start:dev",
+    "api:build": "npm --prefix api run build",
+    "api:test": "npm --prefix api test",
+    "api:migrate": "npm --prefix api run migrate",
+    "api:smoke": "npm --prefix api run smoke",
+    "check:fixtures": "node scripts/check-fictitious-fixtures.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:pending-config": "node scripts/check-pending-config.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
