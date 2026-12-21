@@ -16,7 +16,7 @@ A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
 | CA-INF-06 | Configuração pendente nunca commitada. | Ambiente. | Git sem os valores; app lê ambiente. | sim | não | backend | aprovado |
 | CA-INF-07 | Fixtures fictícias no formato definido. | Dados de teste. | Falha fora de `example.test` e `1190000000N`. | sim | não | revisao | aprovado |
 | CA-INF-08 | `demo` intacto. | Branches. | `demo` em `7ae90741`. | sim | não | revisao | aprovado |
-| CA-INF-09 | Proteção de branch com evidência. | GitHub. | Evidência de PR obrigatório e force-push bloqueado. | sim | não | humano | proposto |
+| CA-INF-09 | Proteção de branch com evidência. | GitHub. | Evidência de PR obrigatório e force-push bloqueado. 2026-12-21 18:18 -03: `docs/leva-1/evidencias/CA-INF-09-1.png`, `docs/leva-1/evidencias/CA-INF-09-2.png`. | sim | não | humano | aprovado |
 | CA-INF-10 | Auditoria de dependências. | CI. | Job falha acima do piso pendente. | sim | não | revisao | aprovado |
 | CA-CTR-01 | Contrato de Ficha, token, auth e avaliação. | Contrato completo, com os dois caminhos de D4. | Testes das quatro funções nomeadas. | sim | `podeTransicionarAvaliacao`, `tokenEstaValido`, `podeAceitarEnvio`, `contaPodeEntrarNoAdmin` | backend | proposto |
 | CA-CTR-02 | Nova ficha não sobrescreve. | Versionamento da Ficha. | `proximaVersaoFicha`. | sim | `proximaVersaoFicha` | backend | proposto |
