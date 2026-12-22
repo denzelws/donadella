@@ -6,5 +6,5 @@ export function podeAceitarEnvio(
   token: TokenDeAcesso,
   relogio: Relogio,
 ): boolean {
-  return tokenEstaValido(token, relogio) && token.usado === false;
+  return tokenEstaValido(token, relogio);
 }

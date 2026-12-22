@@ -1,5 +1,11 @@
 export type { Relogio } from './relogio';
-export type { EstadoAvaliacao, PodeTransicionarAvaliacao } from './avaliacao';
+export type {
+  EstadoAvaliacao,
+  EstadoFinalAvaliacao,
+  PodeTransicionarAvaliacao,
+  RegistroDeTeste,
+  DecisaoDaAvaliacao,
+} from './avaliacao';
 export type { TokenDeAcesso, TokenEstaValido, PodeAceitarEnvio } from './token';
 export type { ContaPodeEntrarNoAdmin } from './auth';
 export type {
@@ -10,5 +16,6 @@ export type {
   HairConcernsFicha,
   HairCharacteristicsFicha,
   FotoDaFicha,
-  Ficha,
+  FichaEnviada,
+  FichaRegistrada,
 } from './ficha';

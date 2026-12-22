@@ -1,55 +1,60 @@
 export interface IdentificacaoFicha {
-  fullName: string;
-  whatsapp: string;
-  email: string;
+  readonly fullName: string;
+  readonly whatsapp: string;
+  readonly email: string;
 }
 
 export interface HistoryFicha {
-  lastChemical: string;
-  procedures: string[];
-  details: string;
+  readonly lastChemical: string;
+  readonly procedures: readonly string[];
+  readonly details: string;
 }
 
 export interface HealthFicha {
-  hasAllergies: string;
-  allergyTypes: string[];
-  scalpSensitivity: string;
-  healthNote: string;
+  readonly hasAllergies: string;
+  readonly allergyTypes: readonly string[];
+  readonly scalpSensitivity: string;
+  readonly healthNote: string;
 }
 
 export interface CareHabitsFicha {
-  heatFrequency: string;
-  heatTools: string[];
-  hydration: string;
-  reconstruction: string;
+  readonly heatFrequency: string;
+  readonly heatTools: readonly string[];
+  readonly hydration: string;
+  readonly reconstruction: string;
 }
 
 export interface HairConcernsFicha {
-  concerns: string[];
-  desiredProcedure: string;
+  readonly concerns: readonly string[];
+  readonly desiredProcedure: string;
 }
 
 export interface HairCharacteristicsFicha {
-  hairType: string;
-  naturalColor: string;
-  density: string;
-  texture: string;
+  readonly hairType: string;
+  readonly naturalColor: string;
+  readonly density: string;
+  readonly texture: string;
 }
 
 export interface FotoDaFicha {
-  tipo: string;
-  tamanhoBytes: number;
+  readonly tipo: string;
+  readonly tamanhoBytes: number;
 }
 
-export interface Ficha {
-  versao: number;
-  identificacao: IdentificacaoFicha;
-  history: HistoryFicha;
-  health: HealthFicha;
-  careHabits: CareHabitsFicha;
-  hairConcerns: HairConcernsFicha;
-  hairCharacteristics: HairCharacteristicsFicha;
-  foto?: FotoDaFicha;
-  consentimento: boolean;
-  confirmacao: boolean;
+export interface FichaEnviada {
+  readonly identificacao: IdentificacaoFicha;
+  readonly history: HistoryFicha;
+  readonly health: HealthFicha;
+  readonly careHabits: CareHabitsFicha;
+  readonly hairConcerns: HairConcernsFicha;
+  readonly hairCharacteristics: HairCharacteristicsFicha;
+  readonly foto?: FotoDaFicha;
+  readonly consentimento: boolean;
+  readonly confirmacao: boolean;
+}
+
+export interface FichaRegistrada extends FichaEnviada {
+  readonly id: string;
+  readonly versao: number;
+  readonly criadaEm: Date;
 }
