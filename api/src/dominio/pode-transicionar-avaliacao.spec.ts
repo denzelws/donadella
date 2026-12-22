@@ -1,6 +1,42 @@
+import { EstadoAvaliacao } from '../contrato/avaliacao';
 import { podeTransicionarAvaliacao } from './pode-transicionar-avaliacao';
 
+const ESTADOS: readonly EstadoAvaliacao[] = [
+  'enviada',
+  'em_avaliacao',
+  'teste_indicado',
+  'teste_registrado',
+  'aprovada',
+  'ajustes_solicitados',
+  'recusada',
+];
+
+const TRANSICOES_PERMITIDAS: ReadonlyArray<
+  readonly [EstadoAvaliacao, EstadoAvaliacao]
+> = [
+  ['enviada', 'em_avaliacao'],
+  ['em_avaliacao', 'aprovada'],
+  ['em_avaliacao', 'teste_indicado'],
+  ['em_avaliacao', 'ajustes_solicitados'],
+  ['em_avaliacao', 'recusada'],
+  ['teste_indicado', 'teste_registrado'],
+  ['teste_registrado', 'aprovada'],
+  ['teste_registrado', 'ajustes_solicitados'],
+  ['teste_registrado', 'recusada'],
+];
+
 describe('podeTransicionarAvaliacao', () => {
+  it('percorre os 49 pares e aceita somente as nove transicoes permitidas', () => {
+    for (const de of ESTADOS) {
+      for (const para of ESTADOS) {
+        const permitido = TRANSICOES_PERMITIDAS.some(
+          ([origem, destino]) => origem === de && destino === para,
+        );
+        expect(podeTransicionarAvaliacao(de, para)).toBe(permitido);
+      }
+    }
+  });
+
   it('permite enviada para em_avaliacao', () => {
     expect(podeTransicionarAvaliacao('enviada', 'em_avaliacao')).toBe(true);
   });
