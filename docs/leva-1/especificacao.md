@@ -3,6 +3,15 @@
 Status: documento do commit inicial da `release/leva-1`.
 O commit inicial, feito pelo responsável, contém esta especificação, o tracker e a governança reescrita.
 
+## Emenda 2026-12-22
+
+Motivo: a `release/leva-1` deixou de exigir pull request. O agente entrega direto na release, em branch própria, depois de typecheck, lint, testes e build locais. O merge humano é o PR `release/leva-1` → `main`.
+
+O critério seguinte só inicia com o anterior em `aceito`.
+Só o responsável marca `aceito`, depois de ler os commits do critério.
+`aprovado` autoriza o início. `aceito` fecha o critério.
+Release com CI vermelho bloqueia novos critérios até ficar verde.
+
 ## Governança
 
 Fonte de verdade do protótipo e da demo: `docs/01`–`08`.
@@ -12,10 +21,16 @@ Fonte de verdade do backlog: `docs/09-discovery.md`.
 
 Trabalho da Leva 1 somente em `release/leva-1`, criada a partir de `main`.
 Só critérios com status `aprovado` no tracker.
-A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
+O critério seguinte só inicia com o anterior em `aceito`.
+Só o responsável marca `aceito`, depois de ler os commits do critério.
+Release com CI vermelho bloqueia novos critérios até ficar verde.
+O agente trabalha em branch própria e entrega direto na `release/leva-1`.
+Antes de entregar, roda localmente typecheck, lint, testes e build.
+A `release/leva-1` não exige pull request. A proteção bloqueia force-push e deleção.
 Leva 2 permanece fora.
 D1 e D4 em sequência. Migration nova é serializada.
-PR de critério só para `release/leva-1`. Sem PR e sem push para `main` ou `demo`.
+Sem push para `main` ou `demo`.
+O merge humano é o PR `release/leva-1` → `main`. Esse PR exige pull request, CI completo e mutation testing.
 O PR `release/leva-1` → `main` só é preparado como draft quando o responsável pedir. O merge é humano.
 
 Dados fictícios em seeds, fixtures, testes, logs e screenshots. Sem dados reais até o portão.
@@ -31,12 +46,12 @@ Dúvida de regra de negócio: perguntar. Não decidir sozinho.
 Agentes: backend, frontend e revisão/testes. Revisão não implementa o que revisa.
 Dentro de um critério: contrato, depois backend prova a regra, depois frontend consome.
 Marca só como apoio pontual, com escopo fechado.
-Todo PR traz o diagrama de estados da regra que toca.
+Todo critério com fluxo, estado, token, login, envio, foto ou migration traz o diagrama de estados da regra que toca.
 O orquestrador lê o tracker, nunca o desenho das pastas.
 
 ## Spec do CI
 
-PR de critério para `release/leva-1`: install reproduzível, typecheck, lint, unit e build.
+Entrega de critério na `release/leva-1`: typecheck, lint, testes e build locais.
 Critério sensível: também Postgres, migration do zero, teste da regra e varredura de segredos.
 
 PR `release/leva-1` → `main`: CI completo, integração com Postgres, migrations do zero, testes das regras sensíveis, varredura de segredos, auditoria de dependências e mutation testing nos módulos críticos, nas funções puras nomeadas.
@@ -47,9 +62,9 @@ Não perseguir cobertura. Perseguir prova das regras sensíveis.
 Regras sensíveis ficam em funções puras de domínio, com relógio injetado.
 
 CI verde obrigatório:
-- `release/leva-1`: depois que CA-INF estiver merged e o workflow tiver rodado uma vez.
+- `release/leva-1`: CI vermelho bloqueia novos critérios até o workflow ficar verde.
 - `main`: só no PR final da Leva 1.
-- `demo`: proteger contra push e force-push; não exigir o CI da Leva 1.
+- `demo`: proteger contra force-push e deleção; não exigir o CI da Leva 1.
 
 ## CA-GOV
 

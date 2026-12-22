@@ -13,6 +13,8 @@ O branch `demo` permanece o protótipo público e não é alterado.
 - Antes de entregar, roda localmente typecheck, lint, testes e build.
 - A `release/leva-1` não exige pull request. A proteção bloqueia force-push e deleção.
 - Só critérios com status `aprovado` no tracker.
+- O critério seguinte só inicia com o anterior em `aceito`. Só o responsável marca `aceito`, depois de ler os commits do critério.
+- Release com CI vermelho bloqueia novos critérios até ficar verde.
 - Leva 2 permanece fora.
 - D1 e D4 em sequência. Migration nova é serializada.
 - Sem push para `main` ou `demo`.
@@ -25,7 +27,7 @@ O branch `demo` permanece o protótipo público e não é alterado.
 ## Limites de autonomia
 - Autonomia total dentro do critério aprovado para arquivos e detalhes rotineiros.
 - Exigir aprovação humana para: nova dependência, mudança destrutiva (incluindo migration que apaga dados), impacto relevante, critério sensível e merge para `main`.
-- Silêncio nunca é aprovação. O critério seguinte só inicia com status `aprovado`. O merge humano fica no PR `release/leva-1` → `main`.
+- Silêncio nunca é aprovação. O critério seguinte só inicia com o anterior em `aceito`. Só o responsável marca `aceito`, depois de ler os commits do critério. Release com CI vermelho bloqueia novos critérios até ficar verde. O merge humano fica no PR `release/leva-1` → `main`.
 - Dúvida de regra de negócio: perguntar. Não decidir sozinho.
 
 ## Testes e validações

@@ -1,7 +1,10 @@
 # Tracker da Leva 1
 
 Um critério por linha. Só status `aprovado` autoriza início.
-A aprovação humana entre critérios é o merge do PR na `release/leva-1`.
+Emenda 2026-12-22: a entrega é direta na `release/leva-1`, em branch própria, sem pull request.
+Motivo: a proteção da release passou a bloquear só force-push e deleção. O merge humano é o PR `release/leva-1` → `main`.
+O critério seguinte só inicia com o anterior em `aceito`. Só o responsável marca `aceito`, depois de ler os commits do critério.
+Release com CI vermelho bloqueia novos critérios até ficar verde.
 
 | ID | Critério | Contrato | Teste que prova | Sensível | Mutation | Dono | Status |
 |---|---|---|---|---|---|---|---|

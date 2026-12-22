@@ -6,9 +6,12 @@ alwaysApply: true
 # Harness Leva 1
 
 - Fonte do protótipo: docs/01-08. Backlog: docs/09-discovery.md. Execução: HARNESS.md.
-- Leva 1 só em release/leva-1. Não alterar demo. Sem PR e sem push para main ou demo.
+- Leva 1 só em release/leva-1. Não alterar demo. Sem push para main ou demo.
+- Entrega direta na release, em branch própria, depois de typecheck, lint, testes e build locais.
 - Só critérios com status aprovado no tracker.
-- A aprovação humana entre critérios é o merge do PR.
+- O critério seguinte só inicia com o anterior em aceito. Só o responsável marca aceito, depois de ler os commits do critério.
+- Release com CI vermelho bloqueia novos critérios até ficar verde.
+- O merge humano é o PR da release para a main.
 - Nova dependência, mudança destrutiva (incluindo migration que apaga dados) e impacto relevante exigem aprovação humana.
 - Só dados fictícios até o portão. Sem automação sobre teste de mechas.
 - Configuração sensível nunca commitada.
