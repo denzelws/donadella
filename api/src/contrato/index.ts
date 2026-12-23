@@ -16,6 +16,7 @@ export type {
   HairConcernsFicha,
   HairCharacteristicsFicha,
   FotoDaFicha,
+  FotoDeveSerApagada,
   FichaEnviada,
   FichaRegistrada,
   ProximaVersaoFicha,

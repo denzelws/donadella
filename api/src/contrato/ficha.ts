@@ -1,3 +1,5 @@
+import { Relogio } from './relogio';
+
 export interface IdentificacaoFicha {
   readonly fullName: string;
   readonly whatsapp: string;
@@ -40,6 +42,12 @@ export interface FotoDaFicha {
   readonly tipo: string;
   readonly tamanhoBytes: number;
 }
+
+export type FotoDeveSerApagada = (
+  fotoCriadaEm: Date | null,
+  retencaoDias: number,
+  relogio: Relogio,
+) => boolean;
 
 export interface FichaEnviada {
   readonly identificacao: IdentificacaoFicha;
