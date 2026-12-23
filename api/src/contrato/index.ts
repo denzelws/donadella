@@ -18,4 +18,5 @@ export type {
   FotoDaFicha,
   FichaEnviada,
   FichaRegistrada,
+  ProximaVersaoFicha,
 } from './ficha';

@@ -58,3 +58,7 @@ export interface FichaRegistrada extends FichaEnviada {
   readonly versao: number;
   readonly criadaEm: Date;
 }
+
+export type ProximaVersaoFicha = (
+  versoesRegistradas: readonly number[],
+) => number;
